@@ -23,7 +23,7 @@ Monster::Monster(Scene* scene, Layer* layer, vector<HeroUnit*> unit, Mob mob)
 		_money = 100;
 		break;
 	case 강화좀비:
-		cache->addSpriteFramesWithFile("Monster/monster/Uzombie.plist");
+		cache->addSpriteFramesWithFile("Monster/monster/Uzombie.plist", "Monster/monster/Uzombie.png");
 		_monsterCode = "e21";
 		_atkMaxFrame = 10;
 		_atk =75;

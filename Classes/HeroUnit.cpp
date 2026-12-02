@@ -7,9 +7,9 @@ HeroUnit::HeroUnit(Scene * scene, UnitKind herokind, Layer* layer, Dungeon* dung
 	_dungeon = dungeon;
 
 	cache = SpriteFrameCache::getInstance();
-	cache->addSpriteFramesWithFile("Player/Unit/u_01_1.plist");
-	cache->addSpriteFramesWithFile("Player/Unit/u_02_1.plist");
-	cache->addSpriteFramesWithFile("Player/Unit/u_03_1.plist");
+	cache->addSpriteFramesWithFile("Player/Unit/u_01_1.plist", "Player/Unit/u_01_1.png");
+	cache->addSpriteFramesWithFile("Player/Unit/u_02_1.plist", "Player/Unit/u_02_1.png");
+	cache->addSpriteFramesWithFile("Player/Unit/u_03_1.plist", "Player/Unit/u_03_1.png");
 	cache->addSpriteFramesWithFile("Player/effect/eff_blend_02.plist");
 	cache->addSpriteFramesWithFile("Player/effect/eff_blend_03.plist"); // plist 추가
 	cache->addSpriteFramesWithFile("Player/effect/eff_blend_01.plist");

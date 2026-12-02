@@ -7,7 +7,7 @@ Hero::Hero()
 {
 	// plist 파일 추가
 	cache = SpriteFrameCache::getInstance();
-	cache->addSpriteFramesWithFile("Player/Unit/u_01_1.plist");
+	cache->addSpriteFramesWithFile("Player/Unit/u_01_1.plist", "Player/Unit/u_01_1.png");
 	cache->addSpriteFramesWithFile("Player/weapons/m01_1.plist");
 	cache->addSpriteFramesWithFile("Player/weapons/m02.plist");
 	cache->addSpriteFramesWithFile("Player/weapons/m09.plist");

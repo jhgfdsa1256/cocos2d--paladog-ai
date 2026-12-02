@@ -28,11 +28,11 @@ bool UpgradeScene::init() {
 
 	_cache->addSpriteFramesWithFile("UI/Upgrade/upgrade_equip_02.plist");
 	_cache->addSpriteFramesWithFile("Player/UNIT_B~1/btn_unit-hd.plist"); 
-	_cache->addSpriteFramesWithFile("Player/Unit/u_01_1.plist");
-	_cache->addSpriteFramesWithFile("Player/Unit/u_02_1.plist");
-	_cache->addSpriteFramesWithFile("Player/Unit/u_01_1.plist");
-	_cache->addSpriteFramesWithFile("Player/Unit/u_02_1.plist");
-	_cache->addSpriteFramesWithFile("Player/Unit/u_03_1.plist");
+	_cache->addSpriteFramesWithFile("Player/Unit/u_01_1.plist", "Player/Unit/u_01_1.png");
+	_cache->addSpriteFramesWithFile("Player/Unit/u_02_1.plist", "Player/Unit/u_02_1.png");
+	_cache->addSpriteFramesWithFile("Player/Unit/u_01_1.plist", "Player/Unit/u_01_1.png");
+	_cache->addSpriteFramesWithFile("Player/Unit/u_02_1.plist", "Player/Unit/u_02_1.png");
+	_cache->addSpriteFramesWithFile("Player/Unit/u_03_1.plist", "Player/Unit/u_03_1.png");
 
 
 	listener = EventListenerTouchOneByOne::create();

@@ -3,10 +3,10 @@
 IntroBg::IntroBg() {
   _cache = SpriteFrameCache::getInstance();
   _cache->addSpriteFramesWithFile("Intro/Bg/opening_ending_01.plist");
-  _cache->addSpriteFramesWithFile("Intro/Bg/startMapUI/opening_ending_03.plist");
+  _cache->addSpriteFramesWithFile("Intro/UI/opening_ending_03.plist");
   _cache->addSpriteFramesWithFile("Intro/Bg/opening_ending_04.plist");
   _cache->addSpriteFramesWithFile("Intro/Bg/title_wood.plist");
-  _cache->addSpriteFramesWithFile("Player/Unit/u_01_1.plist");
+  _cache->addSpriteFramesWithFile("Player/Unit/u_01_1.plist", "Player/Unit/u_01_1.png");
 
   // 구름 애니메이션
   Animation* titleDarkCloudAnimation1 = Animation::create();
