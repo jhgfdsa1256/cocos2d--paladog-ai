@@ -1,4 +1,4 @@
-#include "IntroBg.h"
+ï»¿#include "IntroBg.h"
 
 IntroBg::IntroBg() {
   _cache = SpriteFrameCache::getInstance();
@@ -8,7 +8,7 @@ IntroBg::IntroBg() {
   _cache->addSpriteFramesWithFile("Intro/Bg/title_wood.plist");
   _cache->addSpriteFramesWithFile("Player/Unit/u_01_1.plist");
 
-  // ±¸¸§ ¾Ö´Ï¸ÞÀÌ¼Ç
+  // êµ¬ë¦„ ì• ë‹ˆë©”ì´ì…˜
   Animation* titleDarkCloudAnimation1 = Animation::create();
   titleDarkCloudAnimation1->setDelayPerUnit(0.1f);
   titleDarkCloudAnimation1->
@@ -27,7 +27,7 @@ IntroBg::IntroBg() {
   _titleDarkCloudAction = RepeatForever::create(titleDarkCloudAnimate1);
   _titleDarkCloudAction->retain();
 
-  // È­»ê ¾Ö´Ï¸ÞÀÌ¼Ç
+  // í™”ì‚° ì• ë‹ˆë©”ì´ì…˜
   Animation* titleDarkCloudAnimation2 = Animation::create();
   titleDarkCloudAnimation2->setDelayPerUnit(0.1f);
   titleDarkCloudAnimation2->

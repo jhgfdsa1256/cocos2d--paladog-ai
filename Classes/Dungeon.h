@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 #include "cocos_framework.h"
 
 class Dungeon : Scene
 {
 	enum STATE {
-		¹İÀÌ»ó,
-		¹İÀÌÇÏ,
-		¹«³ÊÁü
+		ë°˜ì´ìƒ,
+		ë°˜ì´í•˜,
+		ë¬´ë„ˆì§
 	};
 	Scene* _scene;
 	Layer* _layer;
@@ -28,7 +28,7 @@ public:
 	void Hit(float atk);
 	float getHpm() { return _hpm; }
 	float getHp() { return _hp; }
-	bool getIsCrash() { return _state == ¹«³ÊÁü ? 1 : 0; }
+	bool getIsCrash() { return _state == ë¬´ë„ˆì§ ? 1 : 0; }
 
 	Sprite* getMonsterBase() { return _sprite1; }
 

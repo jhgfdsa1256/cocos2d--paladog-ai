@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "cocos_framework.h"
 #include "Monster.h"
@@ -9,7 +9,7 @@ class MissileCollision
 private:
 	Layer* _layer;
 
-	SpriteFrameCache* cache; // Ä³½Ã
+	SpriteFrameCache* cache; // ìºì‹œ
 
 	Sprite* _MissileSprite;
 
@@ -31,12 +31,12 @@ private:
 	float _Atk;
 	float _speed;
 
-	Animation* _hammerSkillEffectAnimation_B1; // °í¹«¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ®B
-	Animate* _hammerSkillEffectAnimate_B1; // °í¹«¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ®B
-	RepeatForever* _hammerSkillEffectRepeat_B1; // °í¹«¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ®B
+	Animation* _hammerSkillEffectAnimation_B1; // ê³ ë¬´ë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸B
+	Animate* _hammerSkillEffectAnimate_B1; // ê³ ë¬´ë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸B
+	RepeatForever* _hammerSkillEffectRepeat_B1; // ê³ ë¬´ë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸B
 
-	Animation* _hammerHitEffectAnimation; // °í¹«¸ÁÄ¡ È÷Æ® ÀÌÆåÆ®
-	Animate* _hammerHitEffectAnimate; // °í¹«¸ÁÄ¡ È÷Æ® ÀÌÆåÆ®
+	Animation* _hammerHitEffectAnimation; // ê³ ë¬´ë§ì¹˜ íˆíŠ¸ ì´í™íŠ¸
+	Animate* _hammerHitEffectAnimate; // ê³ ë¬´ë§ì¹˜ íˆíŠ¸ ì´í™íŠ¸
 public:
 	MissileCollision(Layer* layer, Movement moveway, Vec2 pos, int zoder);
 

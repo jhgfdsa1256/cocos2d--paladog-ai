@@ -1,4 +1,4 @@
-#include "HeroUnit.h"
+ï»¿#include "HeroUnit.h"
 #include "Monster.h"
 
 HeroUnit::HeroUnit(Scene * scene, UnitKind herokind, Layer* layer, Dungeon* dungeon)
@@ -11,25 +11,25 @@ HeroUnit::HeroUnit(Scene * scene, UnitKind herokind, Layer* layer, Dungeon* dung
 	cache->addSpriteFramesWithFile("Player/Unit/u_02_1.plist");
 	cache->addSpriteFramesWithFile("Player/Unit/u_03_1.plist");
 	cache->addSpriteFramesWithFile("Player/effect/eff_blend_02.plist");
-	cache->addSpriteFramesWithFile("Player/effect/eff_blend_03.plist"); // plist Ãß°¡
+	cache->addSpriteFramesWithFile("Player/effect/eff_blend_03.plist"); // plist ì¶”ê°€
 	cache->addSpriteFramesWithFile("Player/effect/eff_blend_01.plist");
 
 	srand((unsigned)time(NULL));
 
-	// Á×À»¶§ ¿µÈ¥³ª¿À´Â ¾Ö´Ï¸ŞÀÌ¼Ç ±âÁØ ½ºÇÁ¶óÀÌÆ®
+	// ì£½ì„ë•Œ ì˜í˜¼ë‚˜ì˜¤ëŠ” ì• ë‹ˆë©”ì´ì…˜ ê¸°ì¤€ ìŠ¤í”„ë¼ì´íŠ¸
 	_UnitDeadAnimateBox = Sprite::createWithSpriteFrameName("eff_die_0001.png");
 	_UnitDeadAnimateBox->setVisible(false);
 	layer->addChild(_UnitDeadAnimateBox);
 
 	_buff = false;
 
-	// È÷Æ® ¾Ö´Ï¸ŞÀÌ¼Ç ±âÁØ ½ºÇÁ¶óÀÌÆ®
+	// íˆíŠ¸ ì• ë‹ˆë©”ì´ì…˜ ê¸°ì¤€ ìŠ¤í”„ë¼ì´íŠ¸
 	//_hitAnimationBox = Sprite::createWithSpriteFrameName("eff_hit_01_0001.png");
 	//layer->addChild(_hitAnimationBox);
 
 	switch (herokind) 
 	{
-	case »ıÁã:
+	case ìƒì¥:
 		_UnitSprite = Sprite::createWithSpriteFrameName("u01_walk_0001.png");
 		_UnitSprite->setPosition(0, 420 + rand() % 40);
 		_unitAction = UnitWalk;
@@ -41,7 +41,7 @@ HeroUnit::HeroUnit(Scene * scene, UnitKind herokind, Layer* layer, Dungeon* dung
 		_Atk = Hero::getInstance()->getMouseAtk();
 		_Atk2 = Hero::getInstance()->getMouseAtk2();
 		_Range = 50 + rand() % 5;
-		_unitKind = »ıÁã;
+		_unitKind = ìƒì¥;
 		_Dead = false;
 		_FirstAtk = false;
 		layer->addChild(_UnitSprite, (_UnitSprite->getPositionY() - _UnitSprite->getContentSize().height / 2) * -1);
@@ -136,7 +136,7 @@ HeroUnit::HeroUnit(Scene * scene, UnitKind herokind, Layer* layer, Dungeon* dung
 		_animate3->setTag(UnitDead);
 
 		break;
-	case °õ:
+	case ê³°:
 		_UnitSprite = Sprite::createWithSpriteFrameName("u03_walk_0001.png");
 		_UnitSprite->setPosition(0, 420 + rand() % 40);
 		_unitAction = UnitWalk;
@@ -148,7 +148,7 @@ HeroUnit::HeroUnit(Scene * scene, UnitKind herokind, Layer* layer, Dungeon* dung
 		_Atk = Hero::getInstance()->getBearAtk();
 		_Atk2 = Hero::getInstance()->getBearAtk2();
 		_Range = 50 + rand() % 5;
-		_unitKind = °õ;
+		_unitKind = ê³°;
 		_Dead = false;
 		_FirstAtk = false;
 		layer->addChild(_UnitSprite, (_UnitSprite->getPositionY() - _UnitSprite->getContentSize().height / 2) * -1);
@@ -244,7 +244,7 @@ HeroUnit::HeroUnit(Scene * scene, UnitKind herokind, Layer* layer, Dungeon* dung
 		_animate3->setTag(UnitDead);
 
 		break;
-	case Ä»°Å·ç:
+	case ìº¥ê±°ë£¨:
 		_UnitSprite = Sprite::createWithSpriteFrameName("u04_walk_0001.png");
 		_UnitSprite->setPosition(0, 420 + rand() % 40);
 		_unitAction = UnitWalk;
@@ -256,7 +256,7 @@ HeroUnit::HeroUnit(Scene * scene, UnitKind herokind, Layer* layer, Dungeon* dung
 		_Atk = Hero::getInstance()->getKangarooAtk();
 		_Atk2 = Hero::getInstance()->getKangarooAtk2();
 		_Range = 50 + rand() % 5;
-		_unitKind = Ä»°Å·ç;
+		_unitKind = ìº¥ê±°ë£¨;
 		_Dead = false;
 		_FirstAtk = false;
 		layer->addChild(_UnitSprite, (_UnitSprite->getPositionY() - _UnitSprite->getContentSize().height / 2) * -1);
@@ -356,7 +356,7 @@ HeroUnit::HeroUnit(Scene * scene, UnitKind herokind, Layer* layer, Dungeon* dung
 		break;
 	}
 
-	// ¿µÈ¥ ³ª¿À´Â ¾Ö´Ï¸ŞÀÌ¼Ç
+	// ì˜í˜¼ ë‚˜ì˜¤ëŠ” ì• ë‹ˆë©”ì´ì…˜
 	_animation4 = Animation::create();
 	_animation4->setDelayPerUnit(0.03f);
 	_animation4->addSpriteFrame(cache->getSpriteFrameByName("eff_die_0001.png"));
@@ -415,7 +415,7 @@ HeroUnit::HeroUnit(Scene * scene, UnitKind herokind, Layer* layer, Dungeon* dung
 	_unitBuffOra->runAction(_unitBuffOraRepeat);
 	_unitBuffOra->setVisible(false);
 
-	// È÷Æ® ¾Ö´Ï¸ŞÀÌ¼Ç
+	// íˆíŠ¸ ì• ë‹ˆë©”ì´ì…˜
 	_UnitHitAnimation1 = Animation::create();
 	_UnitHitAnimation1->setDelayPerUnit(0.02f);
 	_UnitHitAnimation1->addSpriteFrame(cache->getSpriteFrameByName("eff_hit_01_0001.png"));
@@ -440,23 +440,23 @@ void HeroUnit::BringMonsterVec(vector<Monster*> monstervec)
 {
 	_monsterVec = monstervec;
 
-	UnitDeadCheck(); // À¯´Ö »ı»ç¿©ºÎ Ã¼Å©
-	UnitMove(); // À¯´Ö ÀÌµ¿
-	UnitCollisionCheck(); // À¯´ÖÃæµ¹Ã¼Å©
-	ShowUnitHpBar(); // È÷¾î·Î À¯´ÖÀÇ Ã¼·Â¹Ù¸¦ º¸¿©ÁÜ
+	UnitDeadCheck(); // ìœ ë‹› ìƒì‚¬ì—¬ë¶€ ì²´í¬
+	UnitMove(); // ìœ ë‹› ì´ë™
+	UnitCollisionCheck(); // ìœ ë‹›ì¶©ëŒì²´í¬
+	ShowUnitHpBar(); // íˆì–´ë¡œ ìœ ë‹›ì˜ ì²´ë ¥ë°”ë¥¼ ë³´ì—¬ì¤Œ
 
 }
 
-// À¯´Ö ÀÌµ¿
+// ìœ ë‹› ì´ë™
 void HeroUnit::UnitMove()
 {
-	// Æ÷Áö¼Ç ÀÌµ¿
+	// í¬ì§€ì…˜ ì´ë™
 	if (_unitAction == UnitWalk && !_UnitSprite->getNumberOfRunningActionsByTag(UnitAttack1))
 	{
 		_UnitSprite->setPosition(_UnitSprite->getPosition() + Vec2(_Speed, 0));
 	}
 
-	// Walk ¾×¼Ç(¾Ö´Ï¸ŞÀÌ¼Ç)
+	// Walk ì•¡ì…˜(ì• ë‹ˆë©”ì´ì…˜)
 	if (_unitAction == UnitWalk && !_UnitSprite->getNumberOfRunningActionsByTag(UnitWalk))
 	{
 		_UnitSprite->stopActionByTag(UnitAttack1);
@@ -465,7 +465,7 @@ void HeroUnit::UnitMove()
 }
 void HeroUnit::UnitCollisionCheck()
 {
-	// À¯´Ö °ø°İ¼Óµµ Ã¼Å©
+	// ìœ ë‹› ê³µê²©ì†ë„ ì²´í¬
 	if (_FirstAtk == true)
 	{
 		_AtkSpeed -= 0.01f;
@@ -476,7 +476,7 @@ void HeroUnit::UnitCollisionCheck()
 		}
 	}
 
-	// À¯´Ö Ãæµ¹ Ã¼Å©
+	// ìœ ë‹› ì¶©ëŒ ì²´í¬
 	for (int i = 0; i < _monsterVec.size(); ++i)
 	{
 		if (_monsterVec[i]->getMonster()->getPositionX() - _UnitSprite->getPositionX() - _Range <= 0)
@@ -491,35 +491,35 @@ void HeroUnit::UnitCollisionCheck()
 
 			if (!_UnitSprite->getNumberOfRunningActionsByTag(UnitAttack1))
 			{
-				if (_unitKind == »ıÁã)
+				if (_unitKind == ìƒì¥)
 					_UnitSprite->setSpriteFrame("u01_walk_0001.png");
 
-				if (_unitKind == °õ)
+				if (_unitKind == ê³°)
 					_UnitSprite->setSpriteFrame("u03_walk_0001.png");
 
-				if (_unitKind == Ä»°Å·ç)
+				if (_unitKind == ìº¥ê±°ë£¨)
 					_UnitSprite->setSpriteFrame("u04_walk_0001.png");
 			}
 
-			// ÃÖÃÊ Ãæµ¹½Ã °ø°İ
+			// ìµœì´ˆ ì¶©ëŒì‹œ ê³µê²©
 			if (_unitAction == UnitCollision && _FirstAtk == false)
 			{
-				// ¹öÇÁ»óÅÂ°¡ ¾Æ´Ò‹š
+				// ë²„í”„ìƒíƒœê°€ ì•„ë‹ë–„
 				if (_buff == false)
 				{
 					switch (_unitKind)
 					{
-					case »ıÁã:
+					case ìƒì¥:
 					{
 						AudioEngine::play2d("Sound/sword_01.mp3", false, 1.0f);
 					}		
 						break;
-					case °õ:
+					case ê³°:
 					{
 						AudioEngine::play2d("Sound/spear.mp3", false, 1.0f);
 					}
 						break;
-					case Ä»°Å·ç:
+					case ìº¥ê±°ë£¨:
 					{
 						AudioEngine::play2d("Sound/punch.mp3", false, 1.0f);
 					}
@@ -543,27 +543,27 @@ void HeroUnit::UnitCollisionCheck()
 					_FirstAtk = true;
 				}
 
-				// ¹öÇÁ»óÅÂÀÏ¶§
+				// ë²„í”„ìƒíƒœì¼ë•Œ
 				if (_buff == true)
 				{
-					// ÄÚµå ¼³¸í : ·£´ı°ªÀ» ¹Ş¾Æ 50% È®·ü·Î °­°ø°İÀ» ½ÇÇà
+					// ì½”ë“œ ì„¤ëª… : ëœë¤ê°’ì„ ë°›ì•„ 50% í™•ë¥ ë¡œ ê°•ê³µê²©ì„ ì‹¤í–‰
 					int RandNum = rand() % 2;
 
 					if (RandNum == 0)
 					{
 						switch (_unitKind)
 						{
-						case »ıÁã:
+						case ìƒì¥:
 						{
 							AudioEngine::play2d("Sound/sword_01.mp3", false, 1.0f);
 						}
 						break;
-						case °õ:
+						case ê³°:
 						{
 							AudioEngine::play2d("Sound/spear.mp3", false, 1.0f);
 						}
 						break;
-						case Ä»°Å·ç:
+						case ìº¥ê±°ë£¨:
 						{
 							AudioEngine::play2d("Sound/punch.mp3", false, 1.0f);
 						}
@@ -591,17 +591,17 @@ void HeroUnit::UnitCollisionCheck()
 					{
 						switch (_unitKind)
 						{
-						case »ıÁã:
+						case ìƒì¥:
 						{
 							AudioEngine::play2d("Sound/u01_skill.mp3", false, 1.0f);
 						}
 						break;
-						case °õ:
+						case ê³°:
 						{
 							AudioEngine::play2d("Sound/u03_skill.mp3", false, 1.0f);
 						}
 						break;
-						case Ä»°Å·ç:
+						case ìº¥ê±°ë£¨:
 						{
 							AudioEngine::play2d("Sound/u04_skill.mp3", false, 1.0f);
 						}
@@ -629,24 +629,24 @@ void HeroUnit::UnitCollisionCheck()
 				
 			}
 
-			// ÃÖÃÊ Ãæµ¹ °ø°İ ÀÌÈÄ °ø°İ
+			// ìµœì´ˆ ì¶©ëŒ ê³µê²© ì´í›„ ê³µê²©
 			if (_unitAction == UnitCollision && _AtkSpeed == _MaxAtkSpeed && _FirstAtk == true)
 			{
 				if (_buff == false)
 				{
 					switch (_unitKind)
 					{
-					case »ıÁã:
+					case ìƒì¥:
 					{
 						AudioEngine::play2d("Sound/sword_01.mp3", false, 1.0f);
 					}
 					break;
-					case °õ:
+					case ê³°:
 					{
 						AudioEngine::play2d("Sound/spear.mp3", false, 1.0f);
 					}
 					break;
-					case Ä»°Å·ç:
+					case ìº¥ê±°ë£¨:
 					{
 						AudioEngine::play2d("Sound/punch.mp3", false, 1.0f);
 					}
@@ -676,17 +676,17 @@ void HeroUnit::UnitCollisionCheck()
 					{
 						switch (_unitKind)
 						{
-						case »ıÁã:
+						case ìƒì¥:
 						{
 							AudioEngine::play2d("Sound/sword_01.mp3", false, 1.0f);
 						}
 						break;
-						case °õ:
+						case ê³°:
 						{
 							AudioEngine::play2d("Sound/spear.mp3", false, 1.0f);
 						}
 						break;
-						case Ä»°Å·ç:
+						case ìº¥ê±°ë£¨:
 						{
 							AudioEngine::play2d("Sound/punch.mp3", false, 1.0f);
 						}
@@ -712,17 +712,17 @@ void HeroUnit::UnitCollisionCheck()
 					{
 						switch (_unitKind)
 						{
-						case »ıÁã:
+						case ìƒì¥:
 						{
 							AudioEngine::play2d("Sound/u01_skill.mp3", false, 1.0f);
 						}
 						break;
-						case °õ:
+						case ê³°:
 						{
 							AudioEngine::play2d("Sound/u03_skill.mp3", false, 1.0f);
 						}
 						break;
-						case Ä»°Å·ç:
+						case ìº¥ê±°ë£¨:
 						{
 							AudioEngine::play2d("Sound/u04_skill.mp3", false, 1.0f);
 						}
@@ -756,7 +756,7 @@ void HeroUnit::UnitCollisionCheck()
 		}
 	}
 
-	// ¸ó½ºÅÍ ±âÁö Ãæµ¹ Ã¼Å©
+	// ëª¬ìŠ¤í„° ê¸°ì§€ ì¶©ëŒ ì²´í¬
 	if (_dungeon->getMonsterBase()->getPositionX() - _UnitSprite->getPositionX() - _Range + 70 <= 0 && _dungeon->getHp() > 0)
 	{
 		_UnitSprite->stopActionByTag(UnitWalk);
@@ -769,34 +769,34 @@ void HeroUnit::UnitCollisionCheck()
 
 		if (!_UnitSprite->getNumberOfRunningActionsByTag(UnitAttack1))
 		{
-			if (_unitKind == »ıÁã)
+			if (_unitKind == ìƒì¥)
 				_UnitSprite->setSpriteFrame("u01_walk_0001.png");
 
-			if (_unitKind == °õ)
+			if (_unitKind == ê³°)
 				_UnitSprite->setSpriteFrame("u03_walk_0001.png");
 
-			if (_unitKind == Ä»°Å·ç)
+			if (_unitKind == ìº¥ê±°ë£¨)
 				_UnitSprite->setSpriteFrame("u04_walk_0001.png");
 		}
 
-		// ÃÖÃÊ Ãæµ¹½Ã °ø°İ
+		// ìµœì´ˆ ì¶©ëŒì‹œ ê³µê²©
 		if (_unitAction == UnitCollision && _FirstAtk == false)
 		{
 			if (_buff == false)
 			{
 				switch (_unitKind)
 				{
-				case »ıÁã:
+				case ìƒì¥:
 				{
 					AudioEngine::play2d("Sound/sword_01.mp3", false, 1.0f);
 				}
 				break;
-				case °õ:
+				case ê³°:
 				{
 					AudioEngine::play2d("Sound/spear.mp3", false, 1.0f);
 				}
 				break;
-				case Ä»°Å·ç:
+				case ìº¥ê±°ë£¨:
 				{
 					AudioEngine::play2d("Sound/punch.mp3", false, 1.0f);
 				}
@@ -828,17 +828,17 @@ void HeroUnit::UnitCollisionCheck()
 				{
 					switch (_unitKind)
 					{
-					case »ıÁã:
+					case ìƒì¥:
 					{
 						AudioEngine::play2d("Sound/sword_01.mp3", false, 1.0f);
 					}
 					break;
-					case °õ:
+					case ê³°:
 					{
 						AudioEngine::play2d("Sound/spear.mp3", false, 1.0f);
 					}
 					break;
-					case Ä»°Å·ç:
+					case ìº¥ê±°ë£¨:
 					{
 						AudioEngine::play2d("Sound/punch.mp3", false, 1.0f);
 					}
@@ -866,17 +866,17 @@ void HeroUnit::UnitCollisionCheck()
 				{
 					switch (_unitKind)
 					{
-					case »ıÁã:
+					case ìƒì¥:
 					{
 						AudioEngine::play2d("Sound/u01_skill.mp3", false, 1.0f);
 					}
 					break;
-					case °õ:
+					case ê³°:
 					{
 						AudioEngine::play2d("Sound/u03_skill.mp3", false, 1.0f);
 					}
 					break;
-					case Ä»°Å·ç:
+					case ìº¥ê±°ë£¨:
 					{
 						AudioEngine::play2d("Sound/u04_skill.mp3", false, 1.0f);
 					}
@@ -903,24 +903,24 @@ void HeroUnit::UnitCollisionCheck()
 			}
 		}
 
-		// ÃÖÃÊ Ãæµ¹ °ø°İ ÀÌÈÄ °ø°İ
+		// ìµœì´ˆ ì¶©ëŒ ê³µê²© ì´í›„ ê³µê²©
 		if (_unitAction == UnitCollision && _AtkSpeed == _MaxAtkSpeed && _FirstAtk == true)
 		{
 			if (_buff == false)
 			{
 				switch (_unitKind)
 				{
-				case »ıÁã:
+				case ìƒì¥:
 				{
 					AudioEngine::play2d("Sound/sword_01.mp3", false, 1.0f);
 				}
 				break;
-				case °õ:
+				case ê³°:
 				{
 					AudioEngine::play2d("Sound/spear.mp3", false, 1.0f);
 				}
 				break;
-				case Ä»°Å·ç:
+				case ìº¥ê±°ë£¨:
 				{
 					AudioEngine::play2d("Sound/punch.mp3", false, 1.0f);
 				}
@@ -950,17 +950,17 @@ void HeroUnit::UnitCollisionCheck()
 				{
 					switch (_unitKind)
 					{
-					case »ıÁã:
+					case ìƒì¥:
 					{
 						AudioEngine::play2d("Sound/sword_01.mp3", false, 1.0f);
 					}
 					break;
-					case °õ:
+					case ê³°:
 					{
 						AudioEngine::play2d("Sound/spear.mp3", false, 1.0f);
 					}
 					break;
-					case Ä»°Å·ç:
+					case ìº¥ê±°ë£¨:
 					{
 						AudioEngine::play2d("Sound/punch.mp3", false, 1.0f);
 					}
@@ -986,17 +986,17 @@ void HeroUnit::UnitCollisionCheck()
 				{
 					switch (_unitKind)
 					{
-					case »ıÁã:
+					case ìƒì¥:
 					{
 						AudioEngine::play2d("Sound/u01_skill.mp3", false, 1.0f);
 					}
 					break;
-					case °õ:
+					case ê³°:
 					{
 						AudioEngine::play2d("Sound/u03_skill.mp3", false, 1.0f);
 					}
 					break;
-					case Ä»°Å·ç:
+					case ìº¥ê±°ë£¨:
 					{
 						AudioEngine::play2d("Sound/u04_skill.mp3", false, 1.0f);
 					}
@@ -1024,15 +1024,15 @@ void HeroUnit::UnitCollisionCheck()
 	}
 }
 
-// ÀÏ¹İ°ø°İ
+// ì¼ë°˜ê³µê²©
 void HeroUnit::UnitAttack()
 {
-	// ¸ó½ºÅÍ À¯´ÖÀ» °ø°İ
+	// ëª¬ìŠ¤í„° ìœ ë‹›ì„ ê³µê²©
 	for (int i = 0; i < _monsterVec.size(); ++i)
 	{
 		if (_monsterVec[i]->getMonster()->getPositionX() - _UnitSprite->getPositionX() - _Range <= 0)
 		{
-			// È÷Æ®½Ã Àá½Ã »¡°£»öÀ¸·Î ¹Ù²î´ÂÈ¿°ú
+			// íˆíŠ¸ì‹œ ì ì‹œ ë¹¨ê°„ìƒ‰ìœ¼ë¡œ ë°”ë€ŒëŠ”íš¨ê³¼
 			_monsterVec[i]->getMonster()->runAction(Sequence::createWithTwoActions(TintTo::create(0, Color3B::RED), TintTo::create(0.1f, Color3B::WHITE)));
 
 			_hitAnimationBox = Sprite::createWithSpriteFrameName("eff_hit_01_0001.png");
@@ -1040,7 +1040,7 @@ void HeroUnit::UnitAttack()
 			_layer->addChild(_hitAnimationBox, _monsterVec[i]->getMonster()->getZOrder());
 			_hitAnimationBox->setPosition(_monsterVec[i]->getMonster()->getPosition());
 
-			// ·£´ıÀ¸·Î µÎ°¡Áö È÷Æ® ÀÌÆåÆ®Áß ÇÏ³ª¸¦ º¸¿©ÁØ´Ù
+			// ëœë¤ìœ¼ë¡œ ë‘ê°€ì§€ íˆíŠ¸ ì´í™íŠ¸ì¤‘ í•˜ë‚˜ë¥¼ ë³´ì—¬ì¤€ë‹¤
 			int RanNum = rand() % 2;
 
 			if (RanNum == 1)
@@ -1057,10 +1057,10 @@ void HeroUnit::UnitAttack()
 		}
 	}
 
-	// ¸ó½ºÅÍ ±âÁö¸¦ °ø°İ
+	// ëª¬ìŠ¤í„° ê¸°ì§€ë¥¼ ê³µê²©
 	if (_dungeon->getMonsterBase()->getPositionX() - _UnitSprite->getPositionX() - _Range + 70 <= 0 && _dungeon->getHp() > 0)
 	{
-		// È÷Æ®½Ã Àá½Ã »¡°£»öÀ¸·Î ¹Ù²î´ÂÈ¿°ú
+		// íˆíŠ¸ì‹œ ì ì‹œ ë¹¨ê°„ìƒ‰ìœ¼ë¡œ ë°”ë€ŒëŠ”íš¨ê³¼
 		_dungeon->getMonsterBase()->runAction(Sequence::createWithTwoActions(TintTo::create(0, Color3B::RED), TintTo::create(0.1f, Color3B::WHITE)));
 
 		_hitAnimationBox = Sprite::createWithSpriteFrameName("eff_hit_01_0001.png");
@@ -1068,7 +1068,7 @@ void HeroUnit::UnitAttack()
 		_layer->addChild(_hitAnimationBox, _dungeon->getMonsterBase()->getZOrder());
 		_hitAnimationBox->setPosition(_dungeon->getMonsterBase()->getPosition().x + 70, _dungeon->getMonsterBase()->getPosition().y + 60);
 
-		// ·£´ıÀ¸·Î µÎ°¡Áö È÷Æ® ÀÌÆåÆ®Áß ÇÏ³ª¸¦ º¸¿©ÁØ´Ù
+		// ëœë¤ìœ¼ë¡œ ë‘ê°€ì§€ íˆíŠ¸ ì´í™íŠ¸ì¤‘ í•˜ë‚˜ë¥¼ ë³´ì—¬ì¤€ë‹¤
 		int RanNum = rand() % 2;
 
 		if (RanNum == 1)
@@ -1081,18 +1081,18 @@ void HeroUnit::UnitAttack()
 		AudioEngine::play2d("Sound/hit_01.mp3", false, 1.0f);
 	}
 
-	//_Hp -= 60; // Á×´Â¸ğ¼ÇÅ×½ºÆ®¿ë
+	//_Hp -= 60; // ì£½ëŠ”ëª¨ì…˜í…ŒìŠ¤íŠ¸ìš©
 }
 
-// °­°ø°İ(¹öÇÁ»óÅÂ½Ã È®·üÀûÀ¸·Î ¹ßµ¿)
+// ê°•ê³µê²©(ë²„í”„ìƒíƒœì‹œ í™•ë¥ ì ìœ¼ë¡œ ë°œë™)
 void HeroUnit::UnitHeavyAttack()
 {
-	// ¸ó½ºÅÍ À¯´ÖÀ» °ø°İ
+	// ëª¬ìŠ¤í„° ìœ ë‹›ì„ ê³µê²©
 	for (int i = 0; i < _monsterVec.size(); ++i)
 	{
 		if (_monsterVec[i]->getMonster()->getPositionX() - _UnitSprite->getPositionX() - _Range <= 0)
 		{
-			// È÷Æ®½Ã Àá½Ã »¡°£»öÀ¸·Î ¹Ù²î´ÂÈ¿°ú
+			// íˆíŠ¸ì‹œ ì ì‹œ ë¹¨ê°„ìƒ‰ìœ¼ë¡œ ë°”ë€ŒëŠ”íš¨ê³¼
 			_monsterVec[i]->getMonster()->runAction(Sequence::createWithTwoActions(TintTo::create(0, Color3B::RED), TintTo::create(0.1f, Color3B::WHITE)));
 
 			_hitAnimationBox = Sprite::createWithSpriteFrameName("eff_hit_01_0001.png");
@@ -1100,7 +1100,7 @@ void HeroUnit::UnitHeavyAttack()
 			_layer->addChild(_hitAnimationBox, _monsterVec[i]->getMonster()->getZOrder());
 			_hitAnimationBox->setPosition(_monsterVec[i]->getMonster()->getPosition());
 
-			// ·£´ıÀ¸·Î µÎ°¡Áö È÷Æ® ÀÌÆåÆ®Áß ÇÏ³ª¸¦ º¸¿©ÁØ´Ù
+			// ëœë¤ìœ¼ë¡œ ë‘ê°€ì§€ íˆíŠ¸ ì´í™íŠ¸ì¤‘ í•˜ë‚˜ë¥¼ ë³´ì—¬ì¤€ë‹¤
 			int RanNum = rand() % 2;
 
 			if (RanNum == 1)
@@ -1117,10 +1117,10 @@ void HeroUnit::UnitHeavyAttack()
 		}
 	}
 
-	// ¸ó½ºÅÍ ±âÁö¸¦ °ø°İ
+	// ëª¬ìŠ¤í„° ê¸°ì§€ë¥¼ ê³µê²©
 	if (_dungeon->getMonsterBase()->getPositionX() - _UnitSprite->getPositionX() - _Range + 70 <= 0 && _dungeon->getHp() > 0)
 	{
-		// È÷Æ®½Ã Àá½Ã »¡°£»öÀ¸·Î ¹Ù²î´ÂÈ¿°ú
+		// íˆíŠ¸ì‹œ ì ì‹œ ë¹¨ê°„ìƒ‰ìœ¼ë¡œ ë°”ë€ŒëŠ”íš¨ê³¼
 		_dungeon->getMonsterBase()->runAction(Sequence::createWithTwoActions(TintTo::create(0, Color3B::RED), TintTo::create(0.1f, Color3B::WHITE)));
 
 		_hitAnimationBox = Sprite::createWithSpriteFrameName("eff_hit_01_0001.png");
@@ -1128,7 +1128,7 @@ void HeroUnit::UnitHeavyAttack()
 		_layer->addChild(_hitAnimationBox, _dungeon->getMonsterBase()->getZOrder());
 		_hitAnimationBox->setPosition(_dungeon->getMonsterBase()->getPosition().x + 70, _dungeon->getMonsterBase()->getPosition().y + 60);
 
-		// ·£´ıÀ¸·Î µÎ°¡Áö È÷Æ® ÀÌÆåÆ®Áß ÇÏ³ª¸¦ º¸¿©ÁØ´Ù
+		// ëœë¤ìœ¼ë¡œ ë‘ê°€ì§€ íˆíŠ¸ ì´í™íŠ¸ì¤‘ í•˜ë‚˜ë¥¼ ë³´ì—¬ì¤€ë‹¤
 		int RanNum = rand() % 2;
 
 		if (RanNum == 1)
@@ -1141,7 +1141,7 @@ void HeroUnit::UnitHeavyAttack()
 		AudioEngine::play2d("Sound/hit_01.mp3", false, 1.0f);
 	}
 
-	//_Hp -= 60; // Á×´Â¸ğ¼ÇÅ×½ºÆ®¿ë
+	//_Hp -= 60; // ì£½ëŠ”ëª¨ì…˜í…ŒìŠ¤íŠ¸ìš©
 }
 
 void HeroUnit::UnitDeadCheck()
@@ -1156,17 +1156,17 @@ void HeroUnit::UnitDeadCheck()
 
 		switch (_unitKind)
 		{
-		case »ıÁã:
+		case ìƒì¥:
 		{
 			AudioEngine::play2d("Sound/die_u01.mp3", false,1.0f);
 		}
 			break;
-		case °õ:
+		case ê³°:
 		{
 			AudioEngine::play2d("Sound/die_u03.mp3", false, 1.0f);
 		}
 			break;
-		case Ä»°Å·ç:
+		case ìº¥ê±°ë£¨:
 		{
 			AudioEngine::play2d("Sound/die_u04.mp3", false, 1.0f);
 		}

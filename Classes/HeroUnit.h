@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "cocos_framework.h"
 #include "Dungeon.h"
@@ -7,9 +7,9 @@ class Monster;
 
 enum UnitKind
 {
-	»ıÁã = 100,
-	°õ,
-	Ä»°Å·ç,
+	ìƒì¥ = 100,
+	ê³°,
+	ìº¥ê±°ë£¨,
 };
 
 enum UnitAction
@@ -30,49 +30,49 @@ class HeroUnit
 
 	Dungeon* _dungeon;
 
-	vector<HeroUnit*> _unitVec; // ¹éÅÍ
+	vector<HeroUnit*> _unitVec; // ë°±í„°
 
-	Sprite* _UnitSprite; // À¯´Ö½ºÇÁ¶óÀÌÆ®
-	Sprite* _UnitDeadAnimateBox; // ¿µÈ¥ ¾Ö´Ï¸ŞÀÌ¼Ç ±âÁØ ½ºÇÁ¶óÀÌÆ®
-	Sprite* _hitAnimationBox; // È÷Æ® ¾Ö´Ï¸ŞÀÌ¼Ç ±âÁØ ½ºÇÁ¶óÀÌÆ®
+	Sprite* _UnitSprite; // ìœ ë‹›ìŠ¤í”„ë¼ì´íŠ¸
+	Sprite* _UnitDeadAnimateBox; // ì˜í˜¼ ì• ë‹ˆë©”ì´ì…˜ ê¸°ì¤€ ìŠ¤í”„ë¼ì´íŠ¸
+	Sprite* _hitAnimationBox; // íˆíŠ¸ ì• ë‹ˆë©”ì´ì…˜ ê¸°ì¤€ ìŠ¤í”„ë¼ì´íŠ¸
 	Sprite* _unitBuffOra;
 
-	float _Hp; // Ã¼·Â
+	float _Hp; // ì²´ë ¥
 	float _maxHP;
-	float _Atk; // ÀÏ¹İ°ø°İ·Â
-	float _Atk2; // °­°ø°İ·Â
-	float _Speed; // ½ºÇÇµå
-	float _AtkSpeed; // ÇöÀç °ø°İ ½ºÇÇµå
-	float _MaxAtkSpeed; // ÃÖ´ë °ø°İ ½ºÇÇµå
-	float _Range; // »ç°Å¸®
-	bool _Dead; // »ı»ç¿©ºÎ
+	float _Atk; // ì¼ë°˜ê³µê²©ë ¥
+	float _Atk2; // ê°•ê³µê²©ë ¥
+	float _Speed; // ìŠ¤í”¼ë“œ
+	float _AtkSpeed; // í˜„ì¬ ê³µê²© ìŠ¤í”¼ë“œ
+	float _MaxAtkSpeed; // ìµœëŒ€ ê³µê²© ìŠ¤í”¼ë“œ
+	float _Range; // ì‚¬ê±°ë¦¬
+	bool _Dead; // ìƒì‚¬ì—¬ë¶€
 	bool _FirstAtk;
-	int _Zorder; // Á¦Æ®¿À´õ
+	int _Zorder; // ì œíŠ¸ì˜¤ë”
 
 	bool _buff;
 
-	UnitKind _unitKind; // À¯´ÖÁ¾·ù
-	UnitAction _unitAction; // ÇöÀçÀ¯´Ö¾×¼Ç
-	HeroUnit* _heroUnit; // À¯´Ö°´Ã¼
+	UnitKind _unitKind; // ìœ ë‹›ì¢…ë¥˜
+	UnitAction _unitAction; // í˜„ì¬ìœ ë‹›ì•¡ì…˜
+	HeroUnit* _heroUnit; // ìœ ë‹›ê°ì²´
 
-	// Walk ¾×¼Ç
+	// Walk ì•¡ì…˜
 	Animation* _animation1;
 	Animate* _animate1;
 	RepeatForever* _walkAction;
 
-	// Attak(¾à°ø°İ) ¾×¼Ç
+	// Attak(ì•½ê³µê²©) ì•¡ì…˜
 	Animation* _animation2;
 	Animate* _animate2;
 
-	// Attak(°­°ø°İ) ¾×¼Ç
+	// Attak(ê°•ê³µê²©) ì•¡ì…˜
 	Animation* _animation2_1;
 	Animate* _animate2_1;
 
-	// Dead ¾×¼Ç
+	// Dead ì•¡ì…˜
 	Animation* _animation3;
 	Animate* _animate3;
 
-	// Á×À»½Ã ¿µÈ¥ ¾Ö´Ï¸ŞÀÌ¼Ç
+	// ì£½ì„ì‹œ ì˜í˜¼ ì• ë‹ˆë©”ì´ì…˜
 	Animation* _animation4; 
 	Animate* _animate4;
 
@@ -80,7 +80,7 @@ class HeroUnit
 	Animate* _animate5;
 	RepeatForever* _unitBuffOraRepeat;
 
-	// È÷Æ®¾Ö´Ï¸ŞÀÌ¼Ç
+	// íˆíŠ¸ì• ë‹ˆë©”ì´ì…˜
 	Animation* _UnitHitAnimation1;
 	Animate* _UnitHitAnimate1;
 
@@ -96,10 +96,10 @@ class HeroUnit
 
 	vector<Monster*> _monsterVec;
 
-	// »ç¿îµå
-	int _audioMouseDead; // »ıÁãÁ×À½
-	int _audioBearDead; // °õÁ×À½
-	int _audioKangarooDead; // Ä»°Å·çÁ×À½
+	// ì‚¬ìš´ë“œ
+	int _audioMouseDead; // ìƒì¥ì£½ìŒ
+	int _audioBearDead; // ê³°ì£½ìŒ
+	int _audioKangarooDead; // ìº¥ê±°ë£¨ì£½ìŒ
 
 public:
 	HeroUnit(Scene* scene, UnitKind herokind, Layer* layer, Dungeon* dungeon);

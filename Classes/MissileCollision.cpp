@@ -1,4 +1,4 @@
-#include "MissileCollision.h"
+ï»¿#include "MissileCollision.h"
 
 MissileCollision::MissileCollision(Layer* layer, Movement moveway, Vec2 pos, int zoder)
 {
@@ -6,8 +6,8 @@ MissileCollision::MissileCollision(Layer* layer, Movement moveway, Vec2 pos, int
 	_movement = moveway;
 
 	cache = SpriteFrameCache::getInstance();
-	cache->addSpriteFramesWithFile("Player/weapons/m01_1.plist"); // plist Ãß°¡
-	cache->addSpriteFramesWithFile("Player/weapons/eff_normal_01.plist"); // plist Ãß°¡
+	cache->addSpriteFramesWithFile("Player/weapons/m01_1.plist"); // plist ì¶”ê°€
+	cache->addSpriteFramesWithFile("Player/weapons/eff_normal_01.plist"); // plist ì¶”ê°€
 
 	_MissileSprite = Sprite::createWithSpriteFrameName("m01_eff_b_0001.png");
 
@@ -21,7 +21,7 @@ MissileCollision::MissileCollision(Layer* layer, Movement moveway, Vec2 pos, int
 	_firstAtk = false;
 	_secondAtk = false;
 
-	_Atk = 500.f; // Å×½ºÆ®¿ë ¿ø·¡ 500
+	_Atk = 500.f; // í…ŒìŠ¤íŠ¸ìš© ì›ë˜ 500
 	_speed = 4.f;
 
 	_erase = false;
@@ -66,7 +66,7 @@ MissileCollision::MissileCollision(Layer* layer, Movement moveway, Vec2 pos, int
 
 void MissileCollision::BringMonsterVec(vector<Monster*> monster, Dungeon* dungeon)
 {
-	// ¹Ì»çÀÏ ¿òÁ÷ÀÓ!
+	// ë¯¸ì‚¬ì¼ ì›€ì§ì„!
 	if (!_MissileSprite->getNumberOfRunningActionsByTag(777))
 	{
 		_MissileSprite->runAction(_hammerSkillEffectRepeat_B1);
@@ -82,14 +82,14 @@ void MissileCollision::BringMonsterVec(vector<Monster*> monster, Dungeon* dungeo
 		_MissileSprite->setPosition(_MissileSprite->getPositionX() - _speed, _MissileSprite->getPositionY());
 	}
 	
-	//¸ó½ºÅÍ À¯´Ö°ú Ãæµ¹
+	//ëª¬ìŠ¤í„° ìœ ë‹›ê³¼ ì¶©ëŒ
 	for (int i = 0; i < monster.size(); i++)
 	{
-		// Ã¹¹øÂ° À¯´Ö°ú Ãæµ¹
+		// ì²«ë²ˆì§¸ ìœ ë‹›ê³¼ ì¶©ëŒ
 		if (_MissileSprite->getPositionX() > monster[i]->getMonster()->getPositionX() - 30 &&
 			_MissileSprite->getPositionX() < monster[i]->getMonster()->getPositionX() + 10 && !_firstAtk)
 		{
-			// È÷Æ®½Ã Àá½Ã »¡°£»öÀ¸·Î ¹Ù²î´ÂÈ¿°ú
+			// íˆíŠ¸ì‹œ ì ì‹œ ë¹¨ê°„ìƒ‰ìœ¼ë¡œ ë°”ë€ŒëŠ”íš¨ê³¼
 			monster[i]->getMonster()->runAction(Sequence::createWithTwoActions(TintTo::create(0, Color3B::RED), TintTo::create(0.1f, Color3B::WHITE)));
 
 			monster[i]->Hit(_Atk);
@@ -110,11 +110,11 @@ void MissileCollision::BringMonsterVec(vector<Monster*> monster, Dungeon* dungeo
 
 		}
 
-		// µÎ¹øÂ° À¯´Ö°ú Ãæµ¹
+		// ë‘ë²ˆì§¸ ìœ ë‹›ê³¼ ì¶©ëŒ
 		if (_MissileSprite->getPositionX() > monster[i]->getMonster()->getPositionX() - 30 &&
 			_MissileSprite->getPositionX() < monster[i]->getMonster()->getPositionX() + 10 && _firstAtk && !_secondAtk)
 		{
-			// È÷Æ®½Ã Àá½Ã »¡°£»öÀ¸·Î ¹Ù²î´ÂÈ¿°ú
+			// íˆíŠ¸ì‹œ ì ì‹œ ë¹¨ê°„ìƒ‰ìœ¼ë¡œ ë°”ë€ŒëŠ”íš¨ê³¼
 			monster[i]->getMonster()->runAction(Sequence::createWithTwoActions(TintTo::create(0, Color3B::RED), TintTo::create(0.1f, Color3B::WHITE)));
 
 			if (_address1 == monster[i]->getMonster())
@@ -136,11 +136,11 @@ void MissileCollision::BringMonsterVec(vector<Monster*> monster, Dungeon* dungeo
 			}
 		}
 
-		// ¼¼¹øÂ° À¯´Ö°ú Ãæµ¹
+		// ì„¸ë²ˆì§¸ ìœ ë‹›ê³¼ ì¶©ëŒ
 		if (_MissileSprite->getPositionX() > monster[i]->getMonster()->getPositionX() - 30 &&
 			_MissileSprite->getPositionX() < monster[i]->getMonster()->getPositionX() + 10 && _firstAtk && _secondAtk)
 		{
-			// È÷Æ®½Ã Àá½Ã »¡°£»öÀ¸·Î ¹Ù²î´ÂÈ¿°ú
+			// íˆíŠ¸ì‹œ ì ì‹œ ë¹¨ê°„ìƒ‰ìœ¼ë¡œ ë°”ë€ŒëŠ”íš¨ê³¼
 			monster[i]->getMonster()->runAction(Sequence::createWithTwoActions(TintTo::create(0, Color3B::RED), TintTo::create(0.1f, Color3B::WHITE)));
 
 			if (_address2 == monster[i]->getMonster() || _address1 == monster[i]->getMonster())
@@ -155,16 +155,16 @@ void MissileCollision::BringMonsterVec(vector<Monster*> monster, Dungeon* dungeo
 			_hitEffect3->setPosition(monster[i]->getMonster()->getPosition().x, monster[i]->getMonster()->getPosition().y - 30);
 			_hitEffect3->runAction(Sequence::create(_hammerHitEffectAnimate, RemoveSelf::create(true), nullptr)->clone());
 
-			// °´Ã¼ »èÁ¦
+			// ê°ì²´ ì‚­ì œ
 			_erase = true;
 			_MissileSprite->runAction(RemoveSelf::create(true));
 		}
 	}
 
-	//¸ó½ºÅÍ ±âÁö¸¦ °ø°İ
+	//ëª¬ìŠ¤í„° ê¸°ì§€ë¥¼ ê³µê²©
 	if (dungeon->getMonsterBase()->getPositionX() - _MissileSprite->getPositionX() + 50<= 0)
 	{
-		// È÷Æ®½Ã Àá½Ã »¡°£»öÀ¸·Î ¹Ù²î´ÂÈ¿°ú
+		// íˆíŠ¸ì‹œ ì ì‹œ ë¹¨ê°„ìƒ‰ìœ¼ë¡œ ë°”ë€ŒëŠ”íš¨ê³¼
 		dungeon->getMonsterBase()->runAction(Sequence::createWithTwoActions(TintTo::create(0, Color3B::RED), TintTo::create(0.1f, Color3B::WHITE)));
 
 		dungeon->Hit(_Atk);

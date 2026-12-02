@@ -2,7 +2,7 @@
 
 #include "cocos_framework.h"
 #include "cocos2d.h"
-#include "ui\CocosGUI.h"
+#include "ui/CocosGUI.h"
 
 class ShopScene : public Scene
 {

@@ -1,0 +1,8 @@
+-dontobfuscate
+-keep public class org.cocos2dx.lib.** { *; }
+-keep public class org.cocos2dx.cpp.** { *; }
+-dontwarn org.apache.http.**
+-dontwarn com.loopj.android.http.**
+-dontwarn com.android.vending.expansion.zipfile.**
+-dontwarn com.oppo.oiface.engine.**
+-dontwarn android.net.http.**

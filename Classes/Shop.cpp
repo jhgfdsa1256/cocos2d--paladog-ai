@@ -4,7 +4,7 @@
 
 USING_NS_CC;
 
-using namespace ui;
+using namespace cocos2d::ui;
 
 Sprite* Shop::_ShopBoard = nullptr;
 Sprite* Shop::_Shopbg = nullptr;

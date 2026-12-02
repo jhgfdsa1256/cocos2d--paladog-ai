@@ -1,11 +1,11 @@
-#include "Hero.h"
+ï»¿#include "Hero.h"
 #include "Monster.h"
 
 Hero* Hero::Instance = nullptr;
 
 Hero::Hero()
 {
-	// plist ÆÄÀÏ Ãß°¡
+	// plist íŒŒì¼ ì¶”ê°€
 	cache = SpriteFrameCache::getInstance();
 	cache->addSpriteFramesWithFile("Player/Unit/u_01_1.plist");
 	cache->addSpriteFramesWithFile("Player/weapons/m01_1.plist");
@@ -13,31 +13,32 @@ Hero::Hero()
 	cache->addSpriteFramesWithFile("Player/weapons/m09.plist");
 	cache->addSpriteFramesWithFile("Player/effect/eff_blend_01.plist");
 
-	_movement = RightWay; // ±âº» ¹æÇâ¼³Á¤
+	_movement = RightWay; // ê¸°ë³¸ ë°©í–¥ì„¤ì •
 
-	_lv = 1; // ·¹º§
-	_speed = 1.0f; // ÀÌµ¿½ºÇÇµå
+	_lv = 1; // ë ˆë²¨
+	_speed = 1.0f; // ì´ë™ìŠ¤í”¼ë“œ
 
-	_maxhp = 3000; // ÃÖ´ëÃ¼·Â
-	_hp = 3000; // ÇöÀçÃ¼·Â
+	_maxhp = 3000; // ìµœëŒ€ì²´ë ¥
+	_hp = 3000; // í˜„ì¬ì²´ë ¥
 
-	_maxmana = 100; // ÃÖ´ë¸¶³ª·®
-	_mana = 0; // ÇöÀç¸¶³ª·®
-	_manaRegenSpeed = 0.4f; // ¸¶³ª¸®Á¨¼Óµµ
+	_maxmana = 100; // ìµœëŒ€ë§ˆë‚˜ëŸ‰
+	_mana = 0; // í˜„ì¬ë§ˆë‚˜ëŸ‰
+	_manaRegenSpeed = 0.4f; // ë§ˆë‚˜ë¦¬ì  ì†ë„
 
-	_maxmeat = 40; // ÃÖ´ë°í±â·®
-	_meat = 0; // ÇöÀç°í±â·®
-	_meatRegenSpeed = 0.4f; // °í±â¸®Á¨¼Óµµ
+	_maxmeat = 40; // ìµœëŒ€ê³ ê¸°ëŸ‰
+	_meat = 0; // í˜„ì¬ê³ ê¸°ëŸ‰
+	_meatRegenSpeed = 0.4f; // ê³ ê¸°ë¦¬ì  ì†ë„
 
-	_gold = 0; //ÇöÀç °ñµå
-	_exp = 0; // ÇöÀç °æÇèÄ¡
-	_maxExp = 60; // ÃÖ´ë °æÇèÄ¡
+	_gold = 0; //í˜„ì¬ ê³¨ë“œ
+	_diamond = 0; //í˜„ì¬ ë‹¤ì´ì•„
+	_exp = 0; // í˜„ì¬ ê²½í—˜ì¹˜
+	_maxExp = 60; // ìµœëŒ€ ê²½í—˜ì¹˜
 
-	_skillOneManaUse = 10; // ½ºÅ³ 1 ¸¶³ª »ç¿ë·®
-	_skillTwoManaUse = 20; // ½ºÅ³ 2 ¸¶³ª »ç¿ë·®
-	_skillThreeManaUse = 30; // ½ºÅ³ 3 ¸¶³ª »ç¿ë·®
+	_skillOneManaUse = 10; // ìŠ¤í‚¬ 1 ë§ˆë‚˜ ì‚¬ìš©ëŸ‰
+	_skillTwoManaUse = 20; // ìŠ¤í‚¬ 2 ë§ˆë‚˜ ì‚¬ìš©ëŸ‰
+	_skillThreeManaUse = 30; // ìŠ¤í‚¬ 3 ë§ˆë‚˜ ì‚¬ìš©ëŸ‰
 
-	_HammerKind = °í¹«¸ÁÄ¡; // ÃÖÃÊ ¹«±â
+	_HammerKind = ê³ ë¬´ë§ì¹˜; // ìµœì´ˆ ë¬´ê¸°
 
 	IsHealing = false;
 
@@ -50,7 +51,7 @@ Hero::Hero()
 	_unitThreeUnlock = false;
 
 
-	// ´ë±â ¾Ö´Ï¸ŞÀÌ¼Ç ¸¸µé±â
+	// ëŒ€ê¸° ì• ë‹ˆë©”ì´ì…˜ ë§Œë“¤ê¸°
 	_animation1 = Animation::create();
 	_animation1->setDelayPerUnit(0.03f);
 	_animation1->addSpriteFrame(cache->getSpriteFrameByName("hero_wait_0001.png"));
@@ -70,7 +71,7 @@ Hero::Hero()
 	_heroWaitingAction->retain();
 	_heroWaitingAction->setTag(Waiting);
 
-	// °È±â ¾Ö´Ï¸ŞÀÌ¼Ç ¸¸µé±â
+	// ê±·ê¸° ì• ë‹ˆë©”ì´ì…˜ ë§Œë“¤ê¸°
 	_animation2 = Animation::create();
 	_animation2->setDelayPerUnit(0.03f);
 	_animation2->addSpriteFrame(cache->getSpriteFrameByName("hero_walk_0001.png"));
@@ -90,7 +91,7 @@ Hero::Hero()
 	_heroWalkingAction->retain();
 	_heroWalkingAction->setTag(Walking);
 
-	// °ø°İ ¾Ö´Ï¸ŞÀÌ¼Ç ¸¸µé±â
+	// ê³µê²© ì• ë‹ˆë©”ì´ì…˜ ë§Œë“¤ê¸°
 	_animation3 = Animation::create();
 	_animation3->setDelayPerUnit(0.03f);
 	_animation3->addSpriteFrame(cache->getSpriteFrameByName("hero_attack_0001.png"));
@@ -107,7 +108,7 @@ Hero::Hero()
 	_animate3->retain();
 	_animate3->setTag(Attack);
 
-	// °í¹«¸ÁÄ¡ ´ë±â ¾Ö´Ï¸ŞÀÌ¼Ç ¸¸µé±â
+	// ê³ ë¬´ë§ì¹˜ ëŒ€ê¸° ì• ë‹ˆë©”ì´ì…˜ ë§Œë“¤ê¸°
 	_animation4 = Animation::create();
 	_animation4->setDelayPerUnit(0.03f);
 	_animation4->addSpriteFrame(cache->getSpriteFrameByName("m01_wait_0001.png"));
@@ -127,7 +128,7 @@ Hero::Hero()
 	_hammerWaitingAction1->retain();
 	_hammerWaitingAction1->setTag(HammerWaiting);
 
-	// °í¹«¸ÁÄ¡ °È±â ¾Ö´Ï¸ŞÀÌ¼Ç ¸¸µé±â
+	// ê³ ë¬´ë§ì¹˜ ê±·ê¸° ì• ë‹ˆë©”ì´ì…˜ ë§Œë“¤ê¸°
 	_animation5 = Animation::create();
 	_animation5->setDelayPerUnit(0.03f);
 	_animation5->addSpriteFrame(cache->getSpriteFrameByName("m01_walk_0001.png"));
@@ -147,7 +148,7 @@ Hero::Hero()
 	_hammerWalkingAction1->retain();
 	_hammerWalkingAction1->setTag(HammerWalking);
 
-	// °í¹«¸ÁÄ¡ °ø°İ ¾Ö´Ï¸ŞÀÌ¼Ç ¸¸µé±â
+	// ê³ ë¬´ë§ì¹˜ ê³µê²© ì• ë‹ˆë©”ì´ì…˜ ë§Œë“¤ê¸°
 	_animation6 = Animation::create();
 	_animation6->setDelayPerUnit(0.03f);
 	_animation6->addSpriteFrame(cache->getSpriteFrameByName("m01_attack_0001.png"));
@@ -164,7 +165,7 @@ Hero::Hero()
 	_animate6->retain();
 	_animate6->setTag(HammerAttack);
 
-	// °í¹«¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ® A ¸¸µé±â
+	// ê³ ë¬´ë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸ A ë§Œë“¤ê¸°
 	_hammerSkillEffectAnimation_A1 = Animation::create();
 	_hammerSkillEffectAnimation_A1->setDelayPerUnit(0.03f);
 	_hammerSkillEffectAnimation_A1->addSpriteFrame(cache->getSpriteFrameByName("m01_eff_a_0001.png"));
@@ -185,7 +186,7 @@ Hero::Hero()
 	_hammerSkillEffectAnimate_A1->retain();
 	_hammerSkillEffectAnimate_A1->setTag(HammerSkillEffect1);
 
-	// È¸º¹¸ÁÄ¡ ´ë±â ¾Ö´Ï¸ŞÀÌ¼Ç ¸¸µé±â
+	// íšŒë³µë§ì¹˜ ëŒ€ê¸° ì• ë‹ˆë©”ì´ì…˜ ë§Œë“¤ê¸°
 	_animation7 = Animation::create();
 	_animation7->setDelayPerUnit(0.03f);
 	_animation7->addSpriteFrame(cache->getSpriteFrameByName("m02_wait_0001.png"));
@@ -205,7 +206,7 @@ Hero::Hero()
 	_hammerWaitingAction2->retain();
 	_hammerWaitingAction2->setTag(HammerWaiting);
 
-	// È¸º¹¸ÁÄ¡ °È±â ¾Ö´Ï¸ŞÀÌ¼Ç ¸¸µé±â
+	// íšŒë³µë§ì¹˜ ê±·ê¸° ì• ë‹ˆë©”ì´ì…˜ ë§Œë“¤ê¸°
 	_animation8 = Animation::create();
 	_animation8->setDelayPerUnit(0.03f);
 	_animation8->addSpriteFrame(cache->getSpriteFrameByName("m02_walk_0001.png"));
@@ -225,7 +226,7 @@ Hero::Hero()
 	_hammerWalkingAction2->retain();
 	_hammerWalkingAction2->setTag(HammerWalking);
 
-	// È¸º¹¸ÁÄ¡ °ø°İ ¾Ö´Ï¸ŞÀÌ¼Ç ¸¸µé±â
+	// íšŒë³µë§ì¹˜ ê³µê²© ì• ë‹ˆë©”ì´ì…˜ ë§Œë“¤ê¸°
 	_animation9 = Animation::create();
 	_animation9->setDelayPerUnit(0.03f);
 	_animation9->addSpriteFrame(cache->getSpriteFrameByName("m02_attack_0001.png"));
@@ -242,7 +243,7 @@ Hero::Hero()
 	_animate9->retain();
 	_animate9->setTag(HammerAttack);
 
-	// È¸º¹¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ® A ¸¸µé±â
+	// íšŒë³µë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸ A ë§Œë“¤ê¸°
 	_hammerSkillEffectAnimation_A2 = Animation::create();
 	_hammerSkillEffectAnimation_A2->setDelayPerUnit(0.02f);
 	_hammerSkillEffectAnimation_A2->addSpriteFrame(cache->getSpriteFrameByName("m02_eff_a_0001.png"));
@@ -268,7 +269,7 @@ Hero::Hero()
 	_hammerSkillEffectAnimate_A2->retain();
 	_hammerSkillEffectAnimate_A2->setTag(HammerSkillEffect1);
 
-	// È¸º¹¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ® B ¸¸µé±â
+	// íšŒë³µë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸ B ë§Œë“¤ê¸°
 	_hammerSkillEffectAnimation_B2 = Animation::create();
 	_hammerSkillEffectAnimation_B2->setDelayPerUnit(0.02f);
 	_hammerSkillEffectAnimation_B2->addSpriteFrame(cache->getSpriteFrameByName("m02_eff_b_0001.png"));
@@ -294,7 +295,7 @@ Hero::Hero()
 	_hammerSkillEffectAnimate_B2->retain();
 	_hammerSkillEffectAnimate_B2->setTag(HammerSkillEffect2);
 
-	// È¸º¹¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ® C ¸¸µé±â
+	// íšŒë³µë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸ C ë§Œë“¤ê¸°
 	_hammerSkillEffectAnimation_C2 = Animation::create();
 	_hammerSkillEffectAnimation_C2->setDelayPerUnit(0.02f);
 	_hammerSkillEffectAnimation_C2->addSpriteFrame(cache->getSpriteFrameByName("m02_eff_c_0001.png"));
@@ -321,7 +322,7 @@ Hero::Hero()
 	_hammerSkillEffectAnimate_C2->retain();
 	_hammerSkillEffectAnimate_C2->setTag(HammerSkillEffect3);
 
-	// ½Ä·®¸ÁÄ¡ ´ë±â ¾Ö´Ï¸ŞÀÌ¼Ç ¸¸µé±â
+	// ì‹ëŸ‰ë§ì¹˜ ëŒ€ê¸° ì• ë‹ˆë©”ì´ì…˜ ë§Œë“¤ê¸°
 	_animation10 = Animation::create();
 	_animation10->setDelayPerUnit(0.03f);
 	_animation10->addSpriteFrame(cache->getSpriteFrameByName("m09_wait_0001.png"));
@@ -341,7 +342,7 @@ Hero::Hero()
 	_hammerWaitingAction3->retain();
 	_hammerWaitingAction3->setTag(HammerWaiting);
 
-	// ½Ä·®¸ÁÄ¡ °È±â ¾Ö´Ï¸ŞÀÌ¼Ç ¸¸µé±â
+	// ì‹ëŸ‰ë§ì¹˜ ê±·ê¸° ì• ë‹ˆë©”ì´ì…˜ ë§Œë“¤ê¸°
 	_animation11 = Animation::create();
 	_animation11->setDelayPerUnit(0.03f);
 	_animation11->addSpriteFrame(cache->getSpriteFrameByName("m09_walk_0001.png"));
@@ -361,7 +362,7 @@ Hero::Hero()
 	_hammerWalkingAction3->retain();
 	_hammerWalkingAction3->setTag(HammerWalking);
 
-	// ½Ä·®¸ÁÄ¡ °ø°İ ¾Ö´Ï¸ŞÀÌ¼Ç ¸¸µé±â
+	// ì‹ëŸ‰ë§ì¹˜ ê³µê²© ì• ë‹ˆë©”ì´ì…˜ ë§Œë“¤ê¸°
 	_animation12 = Animation::create();
 	_animation12->setDelayPerUnit(0.03f);
 	_animation12->addSpriteFrame(cache->getSpriteFrameByName("m09_attack_0001.png"));
@@ -378,7 +379,7 @@ Hero::Hero()
 	_animate12->retain();
 	_animate12->setTag(HammerAttack);
 
-	// ½Ä·®¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ® A ¸¸µé±â
+	// ì‹ëŸ‰ë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸ A ë§Œë“¤ê¸°
 	_hammerSkillEffectAnimation_A3 = Animation::create();
 	_hammerSkillEffectAnimation_A3->setDelayPerUnit(0.02f);
 	_hammerSkillEffectAnimation_A3->addSpriteFrame(cache->getSpriteFrameByName("m09_eff_a_0001.png"));
@@ -425,7 +426,7 @@ Hero::Hero()
 	_hammerSkillEffectAnimate_A3->retain();
 	_hammerSkillEffectAnimate_A3->setTag(HammerSkillEffect1);
 
-	// È÷¾î·Î ¿À¶ó ¾Ö´Ï¸ŞÀÌ¼Ç
+	// íˆì–´ë¡œ ì˜¤ë¼ ì• ë‹ˆë©”ì´ì…˜
 	//_animation13 = Animation::create();
 	//_animation13->setDelayPerUnit(0.1f);
 	//_animation13->addSpriteFrame(cache->getSpriteFrameByName("eff_aura_0001.png"));
@@ -437,25 +438,25 @@ Hero::Hero()
 	//_animate13 = Animate::create(_animation13);
 	//_heroBuffOraRepeat = RepeatForever::create(_animate13);
 
-	// À¯´Ö Á¤º¸
+	// ìœ ë‹› ì •ë³´
 
-	_mouseHp = 300.0f; // Ã¼·Â
-	_mouseMaxHP = 300.0f; // ÃÖ´ëÃ¼·Â
-	_mouseAtk = 200.0f; // ÀÏ¹İ°ø°İ·Â
-	_mouseAtk2 = 400.0f; // °­°ø°İ·Â
-	_mouseSpeed = 0.6f; // ½ºÇÇµå
+	_mouseHp = 300.0f; // ì²´ë ¥
+	_mouseMaxHP = 300.0f; // ìµœëŒ€ì²´ë ¥
+	_mouseAtk = 200.0f; // ì¼ë°˜ê³µê²©ë ¥
+	_mouseAtk2 = 400.0f; // ê°•ê³µê²©ë ¥
+	_mouseSpeed = 0.6f; // ìŠ¤í”¼ë“œ
 
-	_bearHp = 1200.0f; // Ã¼·Â
-	_bearMaxHP = 1200.0f; // ÃÖ´ëÃ¼·Â
-	_bearAtk = 400.0f; // ÀÏ¹İ°ø°İ·Â
-	_bearAtk2 = 800.0f; // °­°ø°İ·Â
-	_bearSpeed = 0.6f; // ½ºÇÇµå
+	_bearHp = 1200.0f; // ì²´ë ¥
+	_bearMaxHP = 1200.0f; // ìµœëŒ€ì²´ë ¥
+	_bearAtk = 400.0f; // ì¼ë°˜ê³µê²©ë ¥
+	_bearAtk2 = 800.0f; // ê°•ê³µê²©ë ¥
+	_bearSpeed = 0.6f; // ìŠ¤í”¼ë“œ
 
-	_kangarooHp = 1600.0f; // Ã¼·Â
-	_kangarooMaxHP = 1600.0f; // ÃÖ´ëÃ¼·Â
-	_kangarooAtk = 200.0f; // ÀÏ¹İ°ø°İ·Â
-	_kangarooAtk2 = 400.0f; // °­°ø°İ·Â
-	_kangarooSpeed = 0.6f; // ½ºÇÇµå
+	_kangarooHp = 1600.0f; // ì²´ë ¥
+	_kangarooMaxHP = 1600.0f; // ìµœëŒ€ì²´ë ¥
+	_kangarooAtk = 200.0f; // ì¼ë°˜ê³µê²©ë ¥
+	_kangarooAtk2 = 400.0f; // ê°•ê³µê²©ë ¥
+	_kangarooSpeed = 0.6f; // ìŠ¤í”¼ë“œ
 	
 
 }
@@ -484,7 +485,7 @@ void Hero::createHeroInfo(Scene* scene, Layer* layer)
 	_mana = 0;
 	_meat = 0;
 
-	// È÷¾î·Î ¿À¶ó ¾Ö´Ï¸ŞÀÌ¼Ç
+	// íˆì–´ë¡œ ì˜¤ë¼ ì• ë‹ˆë©”ì´ì…˜
 	_animation13 = Animation::create();
 	_animation13->setDelayPerUnit(0.1f);
 	_animation13->addSpriteFrame(cache->getSpriteFrameByName("eff_aura_0001.png"));
@@ -496,17 +497,17 @@ void Hero::createHeroInfo(Scene* scene, Layer* layer)
 	_animate13 = Animate::create(_animation13);
 	_heroBuffOraRepeat = RepeatForever::create(_animate13);
 
-	// ¿µ¿õ ¸¸µé±â
+	// ì˜ì›… ë§Œë“¤ê¸°
 	_hero = Sprite::createWithSpriteFrameName("hero_wait_0001.png");
 	_hero->setPosition(100, 440);
 	layer->addChild(_hero, (_hero->getPositionY() - _hero->getContentSize().height / 2) * -1);
 
-	// ¿µ¿õ ¹«±â ¸¸µé±â
+	// ì˜ì›… ë¬´ê¸° ë§Œë“¤ê¸°
 	_heroWeapon1 = Sprite::createWithSpriteFrameName("m01_wait_0001.png");
 	_heroWeapon1->setPosition(100, 440);
 	layer->addChild(_heroWeapon1, _hero->getZOrder() - 1);
 
-	// ½ºÅ³ ÀÌÆåÆ®¸¦ º¸¿©ÁÙ ±âÁØ ½ºÇÁ¶óÀÌÆ®
+	// ìŠ¤í‚¬ ì´í™íŠ¸ë¥¼ ë³´ì—¬ì¤„ ê¸°ì¤€ ìŠ¤í”„ë¼ì´íŠ¸
 	_skillEffectBox1 = Sprite::createWithSpriteFrameName("m01_eff_a_0001.png");
 	layer->addChild(_skillEffectBox1, _hero->getZOrder());
 	_skillEffectBox2 = Sprite::createWithSpriteFrameName("m01_eff_a_0001.png");
@@ -514,13 +515,13 @@ void Hero::createHeroInfo(Scene* scene, Layer* layer)
 	_skillEffectBox3 = Sprite::createWithSpriteFrameName("m01_eff_a_0001.png");
 	layer->addChild(_skillEffectBox3, _hero->getZOrder() - 1);
 
-	// È÷¾î·Î ¹öÇÁ ¿À¶ó
+	// íˆì–´ë¡œ ë²„í”„ ì˜¤ë¼
 	_heroBuffOra = Sprite::createWithSpriteFrameName("eff_aura_0001.png");
 	_heroBuffOra->setPosition(_hero->getPosition().x, _hero->getPosition().y);
 	//_hero->getContentSize().width / 2, 10
 	layer->addChild(_heroBuffOra, _hero->getZOrder() - 200);
 
-	//¸¶³ª °ÔÀÌÁö ¸¸µé±â
+	//ë§ˆë‚˜ ê²Œì´ì§€ ë§Œë“¤ê¸°
 	_manaGauge = ProgressTimer::create(Sprite::create("UI/Mana.png"));
 	_manaGauge->setType(ProgressTimer::Type::BAR);
 	_manaGauge->setPosition({ 378,113 });
@@ -528,7 +529,7 @@ void Hero::createHeroInfo(Scene* scene, Layer* layer)
 	_manaGauge->setBarChangeRate({ 1,0 });
 	scene->addChild(_manaGauge, -1);
 
-	//°í±â °ÔÀÌÁö ¸¸µé±â
+	//ê³ ê¸° ê²Œì´ì§€ ë§Œë“¤ê¸°
 	_meatGauge = ProgressTimer::create(Sprite::create("UI/Meat.png"));
 	_meatGauge->setType(ProgressTimer::Type::BAR);
 	_meatGauge->setPosition({ 103,113 });
@@ -536,7 +537,7 @@ void Hero::createHeroInfo(Scene* scene, Layer* layer)
 	_meatGauge->setBarChangeRate({ 1,0 });
 	scene->addChild(_meatGauge, -1);
 
-	// Ã¼·Â °ÔÀÌÁö(Áß¾Ó»ó´Ü)
+	// ì²´ë ¥ ê²Œì´ì§€(ì¤‘ì•™ìƒë‹¨)
 	_hpInfoGauge = ProgressTimer::create(Sprite::create("UI/HeroHpBar.png"));
 	_hpInfoGauge->setType(ProgressTimer::Type::BAR);
 	_hpInfoGauge->setPosition(201, 310);
@@ -544,7 +545,7 @@ void Hero::createHeroInfo(Scene* scene, Layer* layer)
 	_hpInfoGauge->setBarChangeRate({ 1,0 });
 	scene->addChild(_hpInfoGauge, -1);
 
-	// ¸ó½ºÅÍ º£ÀÌ½º Ã¼·Â °ÔÀÌÁö(Áß¾Ó»ó´Ü)
+	// ëª¬ìŠ¤í„° ë² ì´ìŠ¤ ì²´ë ¥ ê²Œì´ì§€(ì¤‘ì•™ìƒë‹¨)
 	_MonsterBaseHpGauge = ProgressTimer::create(Sprite::create("UI/MonsterBaseHpBar.png"));
 	_MonsterBaseHpGauge->setType(ProgressTimer::Type::BAR);
 	_MonsterBaseHpGauge->setPosition(280, 310);
@@ -552,7 +553,7 @@ void Hero::createHeroInfo(Scene* scene, Layer* layer)
 	_MonsterBaseHpGauge->setBarChangeRate({ 1,0 });
 	scene->addChild(_MonsterBaseHpGauge, -1);
 
-	// °æÇèÄ¡ °ÔÀÌÁö
+	// ê²½í—˜ì¹˜ ê²Œì´ì§€
 	_expGauge = ProgressTimer::create(Sprite::create("UI/expbar.png"));
 	_expGauge->setType(ProgressTimer::Type::BAR);
 	_expGauge->setPosition(13, 303);
@@ -567,17 +568,17 @@ RepeatForever* Hero::HammerWaitingAction(HAMMERKIND hammerkind)
 {
 	switch (hammerkind)
 	{
-	case °í¹«¸ÁÄ¡:
+	case ê³ ë¬´ë§ì¹˜:
 	{
 		return _hammerWaitingAction1;
 	}
 		break;
-	case È¸º¹¸ÁÄ¡:
+	case íšŒë³µë§ì¹˜:
 	{
 		return _hammerWaitingAction2;
 	}
 		break;
-	case ½Ä·®¸ÁÄ¡:
+	case ì‹ëŸ‰ë§ì¹˜:
 	{
 		return _hammerWaitingAction3;
 	}
@@ -591,17 +592,17 @@ RepeatForever * Hero::HammerWalkingAction(HAMMERKIND hammerkind)
 {
 	switch (hammerkind)
 	{
-	case °í¹«¸ÁÄ¡:
+	case ê³ ë¬´ë§ì¹˜:
 	{
 		return _hammerWalkingAction1;
 	}
 	break;
-	case È¸º¹¸ÁÄ¡:
+	case íšŒë³µë§ì¹˜:
 	{
 		return _hammerWalkingAction2;
 	}
 	break;
-	case ½Ä·®¸ÁÄ¡:
+	case ì‹ëŸ‰ë§ì¹˜:
 	{
 		return _hammerWalkingAction3;
 	}
@@ -615,17 +616,17 @@ Animate * Hero::HammerAttackAction(HAMMERKIND hammerkind)
 {
 	switch (hammerkind)
 	{
-	case °í¹«¸ÁÄ¡:
+	case ê³ ë¬´ë§ì¹˜:
 	{
 		return _animate6;
 	}
 	break;
-	case È¸º¹¸ÁÄ¡:
+	case íšŒë³µë§ì¹˜:
 	{
 		return _animate9;
 	}
 	break;
-	case ½Ä·®¸ÁÄ¡:
+	case ì‹ëŸ‰ë§ì¹˜:
 	{
 		return _animate12;
 	}
@@ -639,7 +640,7 @@ Animate* Hero::HammerAttackEffectA(HAMMERKIND hammerkind)
 {
 	switch (hammerkind)
 	{
-	case °í¹«¸ÁÄ¡:
+	case ê³ ë¬´ë§ì¹˜:
 	{
 		_skillEffectBox1->setPosition(_hero->getPosition());
 		_skillEffectBox1->setVisible(true);
@@ -647,7 +648,7 @@ Animate* Hero::HammerAttackEffectA(HAMMERKIND hammerkind)
 		return _hammerSkillEffectAnimate_A1;
 	}
 	break;
-	case È¸º¹¸ÁÄ¡:
+	case íšŒë³µë§ì¹˜:
 	{
 		_skillEffectBox1->setPosition(_hero->getPosition());
 		_skillEffectBox1->setVisible(true);
@@ -658,7 +659,7 @@ Animate* Hero::HammerAttackEffectA(HAMMERKIND hammerkind)
 		return _hammerSkillEffectAnimate_A2;
 	}
 	break;
-	case ½Ä·®¸ÁÄ¡:
+	case ì‹ëŸ‰ë§ì¹˜:
 	{
 		_skillEffectBox1->setPosition(_hero->getPosition());
 		_skillEffectBox1->setVisible(true);
@@ -682,12 +683,12 @@ Animate * Hero::HammerAttackEffectB(HAMMERKIND hammerkind)
 {
 	switch (hammerkind)
 	{
-	case °í¹«¸ÁÄ¡:
+	case ê³ ë¬´ë§ì¹˜:
 	{
 		
 	}
 	break;
-	case È¸º¹¸ÁÄ¡:
+	case íšŒë³µë§ì¹˜:
 	{
 		_skillEffectBox2->setPosition(_hero->getPosition());
 		_skillEffectBox2->setVisible(true);
@@ -695,7 +696,7 @@ Animate * Hero::HammerAttackEffectB(HAMMERKIND hammerkind)
 		return _hammerSkillEffectAnimate_B2;
 	}
 	break;
-	case ½Ä·®¸ÁÄ¡:
+	case ì‹ëŸ‰ë§ì¹˜:
 	{
 		
 	}
@@ -709,12 +710,12 @@ Animate * Hero::HammerAttackEffectC(HAMMERKIND hammerkind)
 {
 	switch (hammerkind)
 	{
-	case °í¹«¸ÁÄ¡:
+	case ê³ ë¬´ë§ì¹˜:
 	{
 
 	}
 	break;
-	case È¸º¹¸ÁÄ¡:
+	case íšŒë³µë§ì¹˜:
 	{
 		_skillEffectBox3->setPosition(_hero->getPosition().x, _hero->getPosition().y - _hero->getContentSize().height / 4);
 		_skillEffectBox3->setVisible(true);
@@ -722,7 +723,7 @@ Animate * Hero::HammerAttackEffectC(HAMMERKIND hammerkind)
 		return _hammerSkillEffectAnimate_C2;
 	}
 	break;
-	case ½Ä·®¸ÁÄ¡:
+	case ì‹ëŸ‰ë§ì¹˜:
 	{
 
 	}

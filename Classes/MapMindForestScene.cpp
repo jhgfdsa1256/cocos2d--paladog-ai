@@ -1,4 +1,4 @@
-#include "MapMindForestScene.h"
+ï»¿#include "MapMindForestScene.h"
 #include "IntroScene.h"
 #include "MindForest_Stage1.h"
 #include "MindForest_Stage2.h"
@@ -34,7 +34,7 @@ bool MapMindForestScene::init() {
   _mapMindForestUI->getStSelPointUp2()->setVisible(false);
   _mapMindForestUI->setUpgrade(this);
 
-  // º° Ãß°¡
+  // ë³„ ì¶”ê°€
   if (MindForest_Stage1::_isComplete) {
     _mapMindForestBg->setStage1IconSmallStar(this);
   }

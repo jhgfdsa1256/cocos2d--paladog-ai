@@ -1,5 +1,5 @@
-/*
-	ÇÁ·¹ÀÓ¿öÅ© ÄÚµå ÀÛ¼º : ¿¹¹Î¼ö
+ï»¿/*
+	í”„ë ˆì„ì›Œí¬ ì½”ë“œ ì‘ì„± : ì˜ˆë¯¼ìˆ˜
 */
 
 #pragma once
@@ -35,4 +35,7 @@ using namespace experimental;
 // is make you can print korean language on cocos2d
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_WIN32)
 #pragma execution_character_set("utf-8")
+#else
+// Windows SDK typedefs used by the game code, for non-Windows builds (Android etc.)
+typedef unsigned char byte;
 #endif

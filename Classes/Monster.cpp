@@ -1,4 +1,4 @@
-#include "cocos_framework.h"
+ï»¿#include "cocos_framework.h"
 #include "Monster.h"
 
 Monster::Monster(Scene* scene, Layer* layer, vector<HeroUnit*> unit, Mob mob)
@@ -10,7 +10,7 @@ Monster::Monster(Scene* scene, Layer* layer, vector<HeroUnit*> unit, Mob mob)
 	cache = SpriteFrameCache::getInstance();
 	cache->addSpriteFramesWithFile("Player/effect/eff_blend_02.plist");
 	switch (mob) {
-	case ÀÏ¹İÁ»ºñ:
+	case ì¼ë°˜ì¢€ë¹„:
 		cache->addSpriteFramesWithFile("Monster/monster/Nzombie.plist");
 		_monsterCode = "e01";
 		_atkMaxFrame = 10;
@@ -22,7 +22,7 @@ Monster::Monster(Scene* scene, Layer* layer, vector<HeroUnit*> unit, Mob mob)
 		_exp = 5;
 		_money = 100;
 		break;
-	case °­È­Á»ºñ:
+	case ê°•í™”ì¢€ë¹„:
 		cache->addSpriteFramesWithFile("Monster/monster/Uzombie.plist");
 		_monsterCode = "e21";
 		_atkMaxFrame = 10;
@@ -34,7 +34,7 @@ Monster::Monster(Scene* scene, Layer* layer, vector<HeroUnit*> unit, Mob mob)
 		_exp = 10;
 		_money = 200;
 		break;
-	case ±¤ºÎÁ»ºñ:
+	case ê´‘ë¶€ì¢€ë¹„:
 		cache->addSpriteFramesWithFile("Monster/monster/Mzombie.plist");
 		_monsterCode = "e13";
 		_atkMaxFrame = 15;
@@ -46,7 +46,7 @@ Monster::Monster(Scene* scene, Layer* layer, vector<HeroUnit*> unit, Mob mob)
 		_exp = 15;
 		_money = 300;
 		break;
-	case ÀÏ¹İ¹Ì¶ó:
+	case ì¼ë°˜ë¯¸ë¼:
 		cache->addSpriteFramesWithFile("Monster/monster/mummy.plist");
 		cache->addSpriteFramesWithFile("Monster/monster/mummymove.plist");
 		_monsterCode = "e07";
@@ -59,7 +59,7 @@ Monster::Monster(Scene* scene, Layer* layer, vector<HeroUnit*> unit, Mob mob)
 		_exp = 20;
 		_money = 400;
 		break;
-	case ÇÎÅ©¹Ì¶ó:
+	case í•‘í¬ë¯¸ë¼:
 		cache->addSpriteFramesWithFile("Monster/monster/Pmummy.plist");
 		cache->addSpriteFramesWithFile("Monster/monster/Pmummymove.plist");
 		_monsterCode = "e27";
@@ -72,7 +72,7 @@ Monster::Monster(Scene* scene, Layer* layer, vector<HeroUnit*> unit, Mob mob)
 		_exp = 30;
 		_money = 500;
 		break;
-	case Á»ºñÅ·:
+	case ì¢€ë¹„í‚¹:
 		cache->addSpriteFramesWithFile("Monster/monster/Zomking.plist");
 		_monsterCode = "b01";
 		_atkMaxFrame = 30;
@@ -88,7 +88,7 @@ Monster::Monster(Scene* scene, Layer* layer, vector<HeroUnit*> unit, Mob mob)
 	_hp = _hpm;
 	_state = WALK;
 	_moveChange = 1;
-	_isAttackDelay = 0;//0:°ø°İÀü, 1:°ø°İÁß(ÀÌµ¿ºÒ°¡), 2:°ø°İÈÄ(ÀÌµ¿°¡´É)
+	_isAttackDelay = 0;//0:ê³µê²©ì „, 1:ê³µê²©ì¤‘(ì´ë™ë¶ˆê°€), 2:ê³µê²©í›„(ì´ë™ê°€ëŠ¥)
 	_isRemove = false;
 	_isSummonX = 0;
 	_time = 0;
@@ -167,7 +167,7 @@ void Monster::MonsterMove()
 			}
 			auto animation = Animation::createWithSpriteFrames(frame, 0.04f);
 			auto animate = Animate::create(animation);
-			if (strcmp(_monsterCode, "b01") == 0) { //Á»ºñÅ· °ø°İ¸ğ¼Ç
+			if (strcmp(_monsterCode, "b01") == 0) { //ì¢€ë¹„í‚¹ ê³µê²©ëª¨ì…˜
 				for (int i = 1; i <= 12; i++) {
 					frame2.pushBack(SpriteFrameCache::sharedSpriteFrameCache()->spriteFrameByName(StringUtils::format("b01_wait_%04d.png", i)));
 				}
@@ -198,14 +198,14 @@ void Monster::MonsterMove()
 			auto animate = Animate::create(animation);
 
 			for (int i = 1; i <= 34; i++) {
-				frame2.pushBack(SpriteFrameCache::sharedSpriteFrameCache()->spriteFrameByName(StringUtils::format("eff_die_%04d.png", i))); //eff_enemydie_%04d.png <- ¸ó½ºÅÍ
+				frame2.pushBack(SpriteFrameCache::sharedSpriteFrameCache()->spriteFrameByName(StringUtils::format("eff_die_%04d.png", i))); //eff_enemydie_%04d.png <- ëª¬ìŠ¤í„°
 			}
 
 			auto animation2 = Animation::createWithSpriteFrames(frame2, 0.04f);
 			auto animate2 = Animate::create(animation2);
 
 			Hero::getInstance()->setExp(Hero::getInstance()->getExp() + _exp);
-			Hero::getInstance()->setGold(Hero::getInstance()->getGold() + _money);
+			Hero::getInstance()->addGold(_money); // ê³¨ë“œ + ê³¨ë“œì˜ 5% ë‹¤ì´ì•„
 
 			auto action = Sequence::create(
 				Spawn::create(animate, MoveBy::create(0.48, Vec2(70, 0)), nullptr),
@@ -214,7 +214,7 @@ void Monster::MonsterMove()
 				nullptr
 			);
 			_monster->runAction(action);
-			if (strcmp(_monsterCode, "b01") == 0) { //Á»ºñÅ·ÁÖ±İ
+			if (strcmp(_monsterCode, "b01") == 0) { //ì¢€ë¹„í‚¹ì£¼ê¸ˆ
 				_isBossDead = true;
 			}
 		}

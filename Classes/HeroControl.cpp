@@ -1,30 +1,30 @@
-#include "HeroControl.h"
+ï»¿#include "HeroControl.h"
 
 HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 {
-	_scene = scene; // Scene ¸Ş¸ğ¸®ÁÖ¼Ò ¹Ş¾Æ¿À±â
-	_layer = layer; // layer ¸Ş¸ğ¸®ÁÖ¼Ò ¹Ş¾Æ¿À±â
-	_dungeon = dungeon; // dungeon ¸Ş¸ğ¸® ÁÖ¼Ò ¹Ş¾Æ¿À±â
+	_scene = scene; // Scene ë©”ëª¨ë¦¬ì£¼ì†Œ ë°›ì•„ì˜¤ê¸°
+	_layer = layer; // layer ë©”ëª¨ë¦¬ì£¼ì†Œ ë°›ì•„ì˜¤ê¸°
+	_dungeon = dungeon; // dungeon ë©”ëª¨ë¦¬ ì£¼ì†Œ ë°›ì•„ì˜¤ê¸°
 
-	cache = SpriteFrameCache::getInstance(); // Ä³½¬»ı¼º
-	cache->addSpriteFramesWithFile("UI/ui_gameplay.plist"); // plist Ãß°¡
-	cache->addSpriteFramesWithFile("Player/UNIT_B~1/btn_unit-hd.plist"); // plist Ãß°¡
-	cache->addSpriteFramesWithFile("Player/Level up/eff_levelup.plist"); // plist Ãß°¡
-	cache->addSpriteFramesWithFile("UI/game_info/ui_game_info.plist"); // plist Ãß°¡
-	cache->addSpriteFramesWithFile("UI/game_info/btn_pause.plist"); // plist Ãß°¡
-	cache->addSpriteFramesWithFile("UI/game_info/ui_game_info.plist"); // plist Ãß°¡
-	cache->addSpriteFramesWithFile("Player/weapons/m01_1.plist"); // plist Ãß°¡
-	cache->addSpriteFramesWithFile("UI/startMapUI/result.plist"); // plist Ãß°¡
-	cache->addSpriteFramesWithFile("Player/pause button/game_option.plist"); // plist Ãß°¡
+	cache = SpriteFrameCache::getInstance(); // ìºì‰¬ìƒì„±
+	cache->addSpriteFramesWithFile("UI/ui_gameplay.plist"); // plist ì¶”ê°€
+	cache->addSpriteFramesWithFile("Player/UNIT_B~1/btn_unit-hd.plist"); // plist ì¶”ê°€
+	cache->addSpriteFramesWithFile("Player/Level up/eff_levelup.plist"); // plist ì¶”ê°€
+	cache->addSpriteFramesWithFile("UI/game_info/ui_game_info.plist"); // plist ì¶”ê°€
+	cache->addSpriteFramesWithFile("UI/game_info/btn_pause.plist"); // plist ì¶”ê°€
+	cache->addSpriteFramesWithFile("UI/game_info/ui_game_info.plist"); // plist ì¶”ê°€
+	cache->addSpriteFramesWithFile("Player/weapons/m01_1.plist"); // plist ì¶”ê°€
+	cache->addSpriteFramesWithFile("UI/startMapUI/result.plist"); // plist ì¶”ê°€
+	cache->addSpriteFramesWithFile("Player/pause button/game_option.plist"); // plist ì¶”ê°€
 
-	// ¸®½º³Ê µî·Ï
+	// ë¦¬ìŠ¤ë„ˆ ë“±ë¡
 	listener = EventListenerTouchOneByOne::create();
 	listener->onTouchBegan = CC_CALLBACK_2(HeroControl::onTouchBegan, this);
 	listener->onTouchMoved = CC_CALLBACK_2(HeroControl::onTouchMoved, this);
 	listener->onTouchEnded = CC_CALLBACK_2(HeroControl::onTouchEnded, this);
 	_eventDispatcher->addEventListenerWithSceneGraphPriority(listener, _scene);
 
-	// È÷¾î·Î Á¶ÀÛ ½ºÇÁ¶óÀÌÆ®
+	// íˆì–´ë¡œ ì¡°ì‘ ìŠ¤í”„ë¼ì´íŠ¸
 	_leftButton = Sprite::createWithSpriteFrameName("btn_left_up.png");
 	_leftButton->setAnchorPoint({ 0,0 });
 	_leftButton->setPosition({ 10,5 });
@@ -32,7 +32,7 @@ HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 	_rightButton->setAnchorPoint({ 0,0 });
 	_rightButton->setPosition({ 125,5 });
 		
-	// ´ë½¬º¸µå ½ºÇÁ¶óÀÌÆ®
+	// ëŒ€ì‰¬ë³´ë“œ ìŠ¤í”„ë¼ì´íŠ¸
 	_mainDashbord = Sprite::createWithSpriteFrameName("ui_game_dashboard.png");
 	_mainDashbord->setAnchorPoint({ 0,0 });
 	_mainDashbord->setPosition({ 0,0 });
@@ -40,7 +40,7 @@ HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 	_mainDashbordCase->setAnchorPoint({ 0,0 });
 	_mainDashbordCase->setPosition({ 237,2 });
 
-	// ½ºÅ³ 1,2,3 ¹öÆ° ½ºÇÁ¶óÀÌÆ®
+	// ìŠ¤í‚¬ 1,2,3 ë²„íŠ¼ ìŠ¤í”„ë¼ì´íŠ¸
 	_skillOneButton = Sprite::create("MACEBU~1/mace1/mace1_button_black.png");
 	_skillOneButton->setAnchorPoint({ 0,0 });
 	_skillOneButton->setPosition({ 256,5 });
@@ -51,7 +51,7 @@ HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 	_skillThreeButton->setAnchorPoint({ 0,0 });
 	_skillThreeButton->setPosition({ 407,5 });
 
-	// »ı½¬ ¼ÒÈ¯ ¹öÆ°
+	// ìƒì‰¬ ì†Œí™˜ ë²„íŠ¼
 	_mouseSummonsButton = Sprite::createWithSpriteFrameName("btn_unit_00_disable.png");
 	_mouseSummonsButton->setAnchorPoint({ 0,0 });
 	_mouseSummonsButton->setPosition({ 10,55 });
@@ -62,7 +62,7 @@ HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 	_mouseSummonsButtonDisable = Sprite::createWithSpriteFrameName("btn_unit_00_disable.png");
 	_mouseSummonsButtonDisable->setColor(Color3B::BLACK);
 
-	// °õ ¼ÒÈ¯ ¹öÆ°
+	// ê³° ì†Œí™˜ ë²„íŠ¼
 	_bearSummonsButton = Sprite::createWithSpriteFrameName("btn_unit_02_disable.png");
 	_bearSummonsButton->setAnchorPoint({ 0,0 });
 	_bearSummonsButton->setPosition({ 61,55 });
@@ -73,7 +73,7 @@ HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 	_bearSummonsButtonDisable = Sprite::createWithSpriteFrameName("btn_unit_02_disable.png");
 	_bearSummonsButtonDisable->setColor(Color3B::BLACK);
 
-	// Ä»°Å·ç ¼ÒÈ¯ ¹öÆ°
+	// ìº¥ê±°ë£¨ ì†Œí™˜ ë²„íŠ¼
 	_kangarooSummonsButton = Sprite::createWithSpriteFrameName("btn_unit_03_disable.png");
 	_kangarooSummonsButton->setAnchorPoint({ 0,0 });
 	_kangarooSummonsButton->setPosition({ 112,55 });
@@ -84,7 +84,7 @@ HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 	_kangarooSummonsButtonDisable = Sprite::createWithSpriteFrameName("btn_unit_03_disable.png");
 	_kangarooSummonsButtonDisable->setColor(Color3B::BLACK);
 
-	// ¼ÒÈ¯ ¹öÆ° Àá±è
+	// ì†Œí™˜ ë²„íŠ¼ ì ê¹€
 	_unitLock1 = Sprite::createWithSpriteFrameName("btn_unit_lock.png");
 	_unitLock1->setAnchorPoint({ 0, 0 });
 	_unitLock1->setPosition({ 163,55 });
@@ -128,7 +128,7 @@ HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 	_scene->addChild(_unitLock6, 1);
 	
 
-	//°í±â,¸¶³ª ¾ÆÀÌÄÜ
+	//ê³ ê¸°,ë§ˆë‚˜ ì•„ì´ì½˜
 	_meatIcon = Sprite::createWithSpriteFrameName("gauge_icon_food.png");
 	_meatIcon->setAnchorPoint({ 0,0 });
 	_meatIcon->setPosition({ 2,107 });
@@ -142,88 +142,95 @@ HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 	_meatBackGround->setPosition(33, 105);
 	_scene->addChild(_meatBackGround, -10);
 
-	// °ñµå ¾ÆÀÌÄÜ
+	// ê³¨ë“œ ì•„ì´ì½˜
 	_goldIcon = Sprite::createWithSpriteFrameName("gold_icon.png");
 	_goldIcon->setPosition(335, 320);
 	_goldIcon->setAnchorPoint({ 0,1 });
 	_scene->addChild(_goldIcon, 1);
 
-	// Á¤Áö ¹öÆ°
+	// ì •ì§€ ë²„íŠ¼
 	_pauseButton = Sprite::createWithSpriteFrameName("btn_pause_up.png");
 	_pauseButton->setAnchorPoint({ 1,1 });
 	_pauseButton->setPosition(480, 320);
 	_scene->addChild(_pauseButton, 1);
 
-	// ³Ø½ºÆ®¹öÆ° (Å¬¸®¾î½Ã)
+	// ë„¥ìŠ¤íŠ¸ë²„íŠ¼ (í´ë¦¬ì–´ì‹œ)
 	NextButton = Sprite::createWithSpriteFrameName("lv_clear_next_btn_up.png");
 	NextButton->setPosition(240, 50);
 	NextButton->setVisible(false);
 	_scene->addChild(NextButton, 2000);
 
-	// ÇöÀç °í±â·® ÆùÆ®
+	// í˜„ì¬ ê³ ê¸°ëŸ‰ í°íŠ¸
 	_currentMeat = Label::createWithCharMap("UI/Number/num_wht_13x14.png", 26,28,48);
 	_currentMeat->setPosition(71, 113);
 	_currentMeat->setAnchorPoint({ 1, 0 });
 	_currentMeat->setScale(0.5f);
 	_scene->addChild(_currentMeat,100);
 
-	// ÃÖ´ë °í±â·® ÆùÆ®
+	// ìµœëŒ€ ê³ ê¸°ëŸ‰ í°íŠ¸
 	_MaxMeat = Label::createWithCharMap("UI/Number/num_wht_13x14.png", 26, 28, 48);
 	_MaxMeat->setPosition(80, 113);
 	_MaxMeat->setAnchorPoint({ 0, 0 });
 	_MaxMeat->setScale(0.5f);
 	_scene->addChild(_MaxMeat, 100);
 
-	// ÇöÀç ¸¶³ª·® ÆùÆ®
+	// í˜„ì¬ ë§ˆë‚˜ëŸ‰ í°íŠ¸
 	_currentMana = Label::createWithCharMap("UI/Number/num_wht_13x14.png", 26, 28, 48);
 	_currentMana->setPosition(397, 113);
 	_currentMana->setAnchorPoint({ 1,0 });
 	_currentMana->setScale(0.5f);
 	_scene->addChild(_currentMana, 100);
 
-	// ÃÖ´ë ¸¶³Ä·® ÆùÆ®
+	// ìµœëŒ€ ë§ˆëƒëŸ‰ í°íŠ¸
 	_MaxMana = Label::createWithCharMap("UI/Number/num_wht_13x14.png", 26, 28, 48);
 	_MaxMana->setPosition(404, 113);
 	_MaxMana->setAnchorPoint({ 0,0 });
 	_MaxMana->setScale(0.5f);
 	_scene->addChild(_MaxMana, 100);
 
-	// ·¹º§ ÆùÆ®
+	// ë ˆë²¨ í°íŠ¸
 	_Level = Label::createWithCharMap("UI/Number/num_wht_13x14.png", 26, 28, 48);
 	_Level->setPosition(13, 322);
 	_Level->setAnchorPoint({ 0,1 });
 	_Level->setScale(0.5f);
 	_scene->addChild(_Level, 100);
 
-	// °ñµå ÆùÆ®
+	// ê³¨ë“œ í°íŠ¸
 	_Gold = Label::createWithCharMap("UI/Number/num_yel_12x15.png", 24, 30, 48);
 	_Gold->setPosition(355, 318);
 	_Gold->setAnchorPoint({ 0,1 });
 	_Gold->setScale(0.5f);
 	_scene->addChild(_Gold, 100);
 
-	// ½ºÅ³ 1 ¸¶³ª »ç¿ë·® ÆùÆ®
+	// ë‹¤ì´ì•„ í‘œì‹œ (ê³¨ë“œ ì•„ë˜)
+	_Diamond = Label::createWithSystemFont("DIA 0", "", 10);
+	_Diamond->setPosition(335, 302);
+	_Diamond->setAnchorPoint({ 0,1 });
+	_Diamond->setColor(Color3B(120, 220, 255));
+	_scene->addChild(_Diamond, 100);
+
+	// ìŠ¤í‚¬ 1 ë§ˆë‚˜ ì‚¬ìš©ëŸ‰ í°íŠ¸
 	_SkillOneManaUse = Label::createWithCharMap("UI/Number/num_wht_13x14.png", 26, 28, 48);
 	_SkillOneManaUse->setPosition(255, 25);
 	_SkillOneManaUse->setAnchorPoint({ 0,1 });
 	_SkillOneManaUse->setScale(0.5f);
 	_scene->addChild(_SkillOneManaUse, 100);
 
-	// ½ºÅ³ 2 ¸¶³ª »ç¿ë·® ÆùÆ®
+	// ìŠ¤í‚¬ 2 ë§ˆë‚˜ ì‚¬ìš©ëŸ‰ í°íŠ¸
 	_SkillTwoManaUse = Label::createWithCharMap("UI/Number/num_wht_13x14.png", 26, 28, 48);
 	_SkillTwoManaUse->setPosition(335, 25);
 	_SkillTwoManaUse->setAnchorPoint({ 0,1 });
 	_SkillTwoManaUse->setScale(0.5f);
 	_scene->addChild(_SkillTwoManaUse, 100);
 
-	// ½ºÅ³ 3 ¸¶³ª »ç¿ë·® ÆùÆ®
+	// ìŠ¤í‚¬ 3 ë§ˆë‚˜ ì‚¬ìš©ëŸ‰ í°íŠ¸
 	_SkillThreeManaUse = Label::createWithCharMap("UI/Number/num_wht_13x14.png", 26, 28, 48);
 	_SkillThreeManaUse->setPosition(405, 25);
 	_SkillThreeManaUse->setAnchorPoint({ 0,1 });
 	_SkillThreeManaUse->setScale(0.5f);
 	_scene->addChild(_SkillThreeManaUse, 100);
 
-	// Ã¼·Â Á¤º¸(»ó´ÜÁß¾Ó)
+	// ì²´ë ¥ ì •ë³´(ìƒë‹¨ì¤‘ì•™)
 	_hpInfoLayout = Sprite::createWithSpriteFrameName("ui_hp_info_layout.png");
 	_hpInfoLayout->setAnchorPoint({ 0.5, 1 });
 	_hpInfoLayout->setPosition(240,320);
@@ -233,7 +240,7 @@ HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 	_hpInfoBack->setPosition(240, 315);
 	_scene->addChild(_hpInfoBack, -10);
 
-	// °æÇèÄ¡ ¹Ù
+	// ê²½í—˜ì¹˜ ë°”
 	_expBar = Sprite::createWithSpriteFrameName("ui_exp.png");
 	_expBar->setAnchorPoint({ 0,1 });
 	_expBar->setPosition(0, 320);
@@ -243,11 +250,11 @@ HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 	_expBarBack->setPosition(4, 308);
 	_scene->addChild(_expBarBack, -15);
 
-	// ¹Ì´Ï¸Ê Æ÷ÀÎÅÍ ½ºÇÁ¶óÀÌÆ®
+	// ë¯¸ë‹ˆë§µ í¬ì¸í„° ìŠ¤í”„ë¼ì´íŠ¸
 	_miniMapPointer = Sprite::createWithSpriteFrameName("pointer_0000.png");
 	_hpInfoLayout->addChild(_miniMapPointer);
 
-	// ¹Ì´Ï¸Ê Æ÷ÀÎÅÍ ¾Ö´Ï¸ŞÀÌ¼Ç
+	// ë¯¸ë‹ˆë§µ í¬ì¸í„° ì• ë‹ˆë©”ì´ì…˜
 	_miniMapPointerAnimation = Animation::create();
 	_miniMapPointerAnimation->setDelayPerUnit(0.03f);
 	_miniMapPointerAnimation->addSpriteFrame(cache->getSpriteFrameByName("pointer_0000.png"));
@@ -275,7 +282,7 @@ HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 	_miniMapPointerRepeat = RepeatForever::create(_miniMapPointerAnimate);
 	_miniMapPointer->runAction(_miniMapPointerRepeat);
 
-	// »ıÁã¼ÒÈ¯ÄğÅ¸ÀÓ(Å¸ÀÌ¸Ó)
+	// ìƒì¥ì†Œí™˜ì¿¨íƒ€ì„(íƒ€ì´ë¨¸)
 	_mouseSummonsTimer = ProgressTimer::create(_mouseSummonsButtonDisable);
 	_mouseSummonsTimer->setType(ProgressTimer::Type::RADIAL);
 	_mouseSummonsTimer->setAnchorPoint({ 0,0 });
@@ -284,7 +291,7 @@ HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 	_mouseSummonsTimer->setScaleY(0.48f);
 	_scene->addChild(_mouseSummonsTimer);
 
-	// °õ¼ÒÈ¯ÄğÅ¸ÀÓ(Å¸ÀÌ¸Ó)
+	// ê³°ì†Œí™˜ì¿¨íƒ€ì„(íƒ€ì´ë¨¸)
 	_bearSummonsTimer = ProgressTimer::create(_bearSummonsButtonDisable);
 	_bearSummonsTimer->setType(ProgressTimer::Type::RADIAL);
 	_bearSummonsTimer->setAnchorPoint({ 0,0 });
@@ -293,7 +300,7 @@ HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 	_bearSummonsTimer->setScaleY(0.48f);
 	_scene->addChild(_bearSummonsTimer);
 
-	// Ä»°Å·ç¼ÒÈ¯ÄğÅ¸ÀÓ(Å¸ÀÌ¸Ó)
+	// ìº¥ê±°ë£¨ì†Œí™˜ì¿¨íƒ€ì„(íƒ€ì´ë¨¸)
 	_kangarooSummonsTimer = ProgressTimer::create(_kangarooSummonsButtonDisable);
 	_kangarooSummonsTimer->setType(ProgressTimer::Type::RADIAL);
 	_kangarooSummonsTimer->setAnchorPoint({ 0,0 });
@@ -311,35 +318,35 @@ HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 	_scene->addChild(_skillTwoButton, 0);
 	_scene->addChild(_skillThreeButton, 0);
 
-	_right = false; // ¿À¸¥ÂÊÀÌµ¿
-	_left = false; // ¿ŞÂÊÀÌµ¿
-	_skillOneClick = false; // ½ºÅ³1 ¹öÆ°
-	_skillTwoClick = false; // ½ºÅ³2 ¹öÆ°
-	_skillThreeClick = false; // ½ºÅ³3 ¹öÆ°
+	_right = false; // ì˜¤ë¥¸ìª½ì´ë™
+	_left = false; // ì™¼ìª½ì´ë™
+	_skillOneClick = false; // ìŠ¤í‚¬1 ë²„íŠ¼
+	_skillTwoClick = false; // ìŠ¤í‚¬2 ë²„íŠ¼
+	_skillThreeClick = false; // ìŠ¤í‚¬3 ë²„íŠ¼
 
-	_mouseSummonsClick = false; // »ıÁã ¼ÒÈ¯ ¹öÆ°
-	_bearSummonsClick = false; // °õ ¼ÒÈ¯ ¹öÆ°
-	_kangarooSummonsClick = false; // Ä»°Å·ç ¼ÒÈ¯ ¹öÆ°
+	_mouseSummonsClick = false; // ìƒì¥ ì†Œí™˜ ë²„íŠ¼
+	_bearSummonsClick = false; // ê³° ì†Œí™˜ ë²„íŠ¼
+	_kangarooSummonsClick = false; // ìº¥ê±°ë£¨ ì†Œí™˜ ë²„íŠ¼
 
-	_mouseSummonsButtonActivation = false; // »ıÁã ¼ÒÈ¯ ¹öÆ° È°¼ºÈ­(ÄğÅ¸ÀÓ)
-	_bearSummonsButtonActivation = false; // °õ ¼ÒÈ¯ ¹öÆ° È°¼ºÈ­(ÄğÅ¸ÀÓ)
-	_kangarooSummonsButtonActivation = false; // Ä»°Å·ç ¼ÒÈ¯ ¹öÆ° È°¼ºÈ­(ÄğÅ¸ÀÓ)
+	_mouseSummonsButtonActivation = false; // ìƒì¥ ì†Œí™˜ ë²„íŠ¼ í™œì„±í™”(ì¿¨íƒ€ì„)
+	_bearSummonsButtonActivation = false; // ê³° ì†Œí™˜ ë²„íŠ¼ í™œì„±í™”(ì¿¨íƒ€ì„)
+	_kangarooSummonsButtonActivation = false; // ìº¥ê±°ë£¨ ì†Œí™˜ ë²„íŠ¼ í™œì„±í™”(ì¿¨íƒ€ì„)
 
-	_PauseClick = false; // °ÔÀÓ Á¤Áö ¹öÆ° Å¬¸¯
+	_PauseClick = false; // ê²Œì„ ì •ì§€ ë²„íŠ¼ í´ë¦­
 
-	// »ıÁã ÄğÅ¸ÀÓ ¼³Á¤
+	// ìƒì¥ ì¿¨íƒ€ì„ ì„¤ì •
 	_mouseSummonsCollTime = 0.0f;
 	_mouseSummonsMaxCollTime = 2.0f;
 
-	// °õ ÄğÅ¸ÀÓ ¼³Á¤
+	// ê³° ì¿¨íƒ€ì„ ì„¤ì •
 	_bearSummonsCollTime = 0.0f;
 	_bearSummonsMaxCollTime = 2.0f;
 
-	// Ä»°Å·ç ÄğÅ¸ÀÓ ¼³Á¤
+	// ìº¥ê±°ë£¨ ì¿¨íƒ€ì„ ì„¤ì •
 	_kangarooSummonsCollTime = 0.0f;
 	_kangarooSummonsMaxCollTime = 2.0f;
 
-	// ·¹º§¾÷ ÅØ½ºÆ®
+	// ë ˆë²¨ì—… í…ìŠ¤íŠ¸
 	_levelUpText = Sprite::createWithSpriteFrameName("levelup_source_txt.png");
 	_levelUpText->setScale(0.5f);
 	_levelUpText->setScaleX(0.01f);
@@ -347,7 +354,7 @@ HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 	_levelUpText->setVisible(false);
 	Hero::getInstance()->getHero()->addChild(_levelUpText);
 
-	// ·¹º§¾÷ ³¯°³ ¿ŞÂÊ
+	// ë ˆë²¨ì—… ë‚ ê°œ ì™¼ìª½
 	_levelUpWingL = Sprite::createWithSpriteFrameName("levelup_source_wing_l.png");
 	_levelUpWingL->setScale(0.5f);
 	_levelUpWingL->setAnchorPoint({ 0.7,0.5 });
@@ -355,7 +362,7 @@ HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 	_levelUpWingL->setVisible(false);
 	Hero::getInstance()->getHero()->addChild(_levelUpWingL);
 
-	// ·¹º§¾÷ ³¯°³ ¿À¸¥ÂÊ
+	// ë ˆë²¨ì—… ë‚ ê°œ ì˜¤ë¥¸ìª½
 	_levelUpWingR = Sprite::createWithSpriteFrameName("levelup_source_wing_r.png");
 	_levelUpWingR->setScale(0.5f);
 	_levelUpWingR->setAnchorPoint({ 0.3,0.5 });
@@ -363,7 +370,7 @@ HeroControl::HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon)
 	_levelUpWingR->setVisible(false);
 	Hero::getInstance()->getHero()->addChild(_levelUpWingR);
 
-	// »ç¿îµå 
+	// ì‚¬ìš´ë“œ 
 	AudioEngine::preload("Sound/horse_run.mp3");
 	AudioEngine::preload("Sound/unit_active.mp3");
 	AudioEngine::preload("Sound/unit_create.mp3");
@@ -376,10 +383,10 @@ void HeroControl::HeroMove(Dungeon* dungeon)
 {
 	_dungeon = dungeon;
 	
-	// È÷¾î·Î Á¶ÀÛºÎ
+	// íˆì–´ë¡œ ì¡°ì‘ë¶€
 	if (_left && Hero::getInstance()->getStageStart() && !Hero::getInstance()->getStageClear())
 	{
-		Hero::getInstance()->setMoveWay(LeftWay); // ¿ŞÂÊÀ» º¸´Â»óÅÂ
+		Hero::getInstance()->setMoveWay(LeftWay); // ì™¼ìª½ì„ ë³´ëŠ”ìƒíƒœ
 
 		if (Hero::getInstance()->getHero()->getPositionX() - Hero::getInstance()->getHero()->getContentSize().width / 2 + 30 > 0)
 		{
@@ -407,7 +414,7 @@ void HeroControl::HeroMove(Dungeon* dungeon)
 	}
 	if (_right && Hero::getInstance()->getStageStart() && !Hero::getInstance()->getStageClear())
 	{
-		Hero::getInstance()->setMoveWay(RightWay); // ¿À¸¥ÂÊÀ» º¸´Â»óÅÂ 
+		Hero::getInstance()->setMoveWay(RightWay); // ì˜¤ë¥¸ìª½ì„ ë³´ëŠ”ìƒíƒœ 
 
 		if (Hero::getInstance()->getHero()->getPositionX() < 1024)
 		{
@@ -430,7 +437,7 @@ void HeroControl::HeroMove(Dungeon* dungeon)
 			_audioId1 = AudioEngine::play2d("Sound/horse_run.mp3", false, 1.0f);
 		}
 	}
-	if (!Hero::getInstance()->getHero()->getNumberOfRunningActions()) // È÷¾î·Î ´ë±â
+	if (!Hero::getInstance()->getHero()->getNumberOfRunningActions()) // íˆì–´ë¡œ ëŒ€ê¸°
 	{
 		if (!Hero::getInstance()->getHero()->getNumberOfRunningActionsByTag(Waiting))
 		{
@@ -439,7 +446,7 @@ void HeroControl::HeroMove(Dungeon* dungeon)
 		}
 	}
 
-	// ½ºÅ³¹öÆ° 1
+	// ìŠ¤í‚¬ë²„íŠ¼ 1
 	if (!Hero::getInstance()->getSkillOneUnlock())
 	{
 		_skillOneButton->setTexture("MACEBU~1/mace1/mace1_button_black.png");
@@ -456,7 +463,7 @@ void HeroControl::HeroMove(Dungeon* dungeon)
 	{
 		_skillOneButton->setTexture("MACEBU~1/mace1/mace1_button_down");
 	}
-	// ½ºÅ³¹öÆ° 2
+	// ìŠ¤í‚¬ë²„íŠ¼ 2
 	if (!Hero::getInstance()->getSkillTwoUnlock())
 	{
 		_skillTwoButton->setSpriteFrame("btn_fist_disable.png");
@@ -474,7 +481,7 @@ void HeroControl::HeroMove(Dungeon* dungeon)
 		_skillTwoButton->setTexture("MACEBU~1/mace2/mace2_button_down.png");
 	}
 
-	// ½ºÅ³¹öÆ° 3
+	// ìŠ¤í‚¬ë²„íŠ¼ 3
 	if (!Hero::getInstance()->getSkillThreeUnlock())
 	{
 		_skillThreeButton->setSpriteFrame("btn_fist_disable.png");
@@ -492,7 +499,7 @@ void HeroControl::HeroMove(Dungeon* dungeon)
 		_skillThreeButton->setTexture("MACEBU~1/mace3/mace3_button_down.png");
 	}
 
-	// »ıÁã ¼ÒÈ¯ ¹öÆ°
+	// ìƒì¥ ì†Œí™˜ ë²„íŠ¼
 	if (!Hero::getInstance()->getUnitOneUnlock())
 	{
 		_mouseSummonsButton->setSpriteFrame("btn_unit_lock.png");
@@ -519,7 +526,7 @@ void HeroControl::HeroMove(Dungeon* dungeon)
 		_mouseSummonsButton->setSpriteFrame("btn_unit_00_down.png");
 	}
 
-	// °õ ¼ÒÈ¯ ¹öÆ°
+	// ê³° ì†Œí™˜ ë²„íŠ¼
 	if (!Hero::getInstance()->getUnitTwoUnlock())
 	{
 		_bearSummonsButton->setSpriteFrame("btn_unit_lock.png");
@@ -546,7 +553,7 @@ void HeroControl::HeroMove(Dungeon* dungeon)
 		_bearSummonsButton->setSpriteFrame("btn_unit_02_down.png");
 	}
 
-	// Ä»°Å·ç ¼ÒÈ¯¹öÆ°
+	// ìº¥ê±°ë£¨ ì†Œí™˜ë²„íŠ¼
 	if (!Hero::getInstance()->getUnitThreeUnlock())
 	{
 		_kangarooSummonsButton->setSpriteFrame("btn_unit_lock.png");
@@ -582,55 +589,56 @@ void HeroControl::HeroMove(Dungeon* dungeon)
 		_pauseButton->setSpriteFrame("btn_pause_up.png");
 	}
 
-	Hero::getInstance()->getManaGauge()->setPercentage((Hero::getInstance()->getMana() / Hero::getInstance()->getMaxMana()) * 100); // ¸¶³ª°ÔÀÌÁö¸¦ Bar ·Î º¸¿©ÁØ´Ù
-	Hero::getInstance()->getMeatGauge()->setPercentage((Hero::getInstance()->getMeat() / Hero::getInstance()->getMaxMeat()) * 100); // °í±â°ÔÀÌÁö¸¦ Bar ·Î º¸¿©ÁØ´Ù
-	Hero::getInstance()->getHeroHpInfo()->setPercentage((Hero::getInstance()->getHp() / Hero::getInstance()->getMaxHp()) * 100); // ÇÃ·¹ÀÌ¾îÀÇ Ã¼·ÂÀ» º¸¿©ÁÜ
-	Hero::getInstance()->getMonsterBaseInfo()->setPercentage((_dungeon->getHp() / _dungeon->getHpm()) * 100); // ¸ó½ºÅÍº£ÀÌ½ºÀÇ Ã¼·ÂÀ» º¸¿©ÁØ´Ù
+	Hero::getInstance()->getManaGauge()->setPercentage((Hero::getInstance()->getMana() / Hero::getInstance()->getMaxMana()) * 100); // ë§ˆë‚˜ê²Œì´ì§€ë¥¼ Bar ë¡œ ë³´ì—¬ì¤€ë‹¤
+	Hero::getInstance()->getMeatGauge()->setPercentage((Hero::getInstance()->getMeat() / Hero::getInstance()->getMaxMeat()) * 100); // ê³ ê¸°ê²Œì´ì§€ë¥¼ Bar ë¡œ ë³´ì—¬ì¤€ë‹¤
+	Hero::getInstance()->getHeroHpInfo()->setPercentage((Hero::getInstance()->getHp() / Hero::getInstance()->getMaxHp()) * 100); // í”Œë ˆì´ì–´ì˜ ì²´ë ¥ì„ ë³´ì—¬ì¤Œ
+	Hero::getInstance()->getMonsterBaseInfo()->setPercentage((_dungeon->getHp() / _dungeon->getHpm()) * 100); // ëª¬ìŠ¤í„°ë² ì´ìŠ¤ì˜ ì²´ë ¥ì„ ë³´ì—¬ì¤€ë‹¤
 
 
-	// ¸¶³ª,°í±â °ÔÀÌÁö¸¦ ¼ıÀÚ·Î º¸¿©ÁØ´Ù
+	// ë§ˆë‚˜,ê³ ê¸° ê²Œì´ì§€ë¥¼ ìˆ«ìë¡œ ë³´ì—¬ì¤€ë‹¤
 	_currentMeat->setString(String::createWithFormat("%d", (int)Hero::getInstance()->getMeat())->_string.c_str());
 	_MaxMeat->setString(String::createWithFormat("%d", (int)Hero::getInstance()->getMaxMeat())->_string.c_str());
 	_currentMana->setString(String::createWithFormat("%d", (int)Hero::getInstance()->getMana())->_string.c_str());
 	_MaxMana->setString(String::createWithFormat("%d", (int)Hero::getInstance()->getMaxMana())->_string.c_str());
-	_Level->setString(String::createWithFormat("%d", (int)Hero::getInstance()->getLv())->_string.c_str()); // ·¹º§
-	_Gold->setString(String::createWithFormat("%d", (int)Hero::getInstance()->getGold())->_string.c_str()); // °ñµå
+	_Level->setString(String::createWithFormat("%d", (int)Hero::getInstance()->getLv())->_string.c_str()); // ë ˆë²¨
+	_Gold->setString(String::createWithFormat("%d", (int)Hero::getInstance()->getGold())->_string.c_str()); // ê³¨ë“œ
+	_Diamond->setString(StringUtils::format("DIA %d", Hero::getInstance()->getDiamond())); // ë‹¤ì´ì•„
 
-	// °æÇèÄ¡ °ÔÀÌÁö¸¦ º¸¿©ÁØ´Ù
+	// ê²½í—˜ì¹˜ ê²Œì´ì§€ë¥¼ ë³´ì—¬ì¤€ë‹¤
 	Hero::getInstance()->getExpGauge()->setPercentage((Hero::getInstance()->getExp() / Hero::getInstance()->getMaxExp()) * 100);
 
-	// ½ºÅ³ ¸¶³ª ¼Òºñ·®À» º¸¿©ÁØ´Ù
+	// ìŠ¤í‚¬ ë§ˆë‚˜ ì†Œë¹„ëŸ‰ì„ ë³´ì—¬ì¤€ë‹¤
 	if (Hero::getInstance()->getSkillOneUnlock())
-		_SkillOneManaUse->setString(String::createWithFormat("%d", (int)Hero::getInstance()->getSkillOneManaUse())->_string.c_str()); // ½ºÅ³ 1 ¸¶³ª¼Òºñ·®
+		_SkillOneManaUse->setString(String::createWithFormat("%d", (int)Hero::getInstance()->getSkillOneManaUse())->_string.c_str()); // ìŠ¤í‚¬ 1 ë§ˆë‚˜ì†Œë¹„ëŸ‰
 	if (Hero::getInstance()->getSkillTwoUnlock())
-		_SkillTwoManaUse->setString(String::createWithFormat("%d", (int)Hero::getInstance()->getSkillTwoManaUse())->_string.c_str()); // ½ºÅ³ 2 ¸¶³ª¼Òºñ·®
+		_SkillTwoManaUse->setString(String::createWithFormat("%d", (int)Hero::getInstance()->getSkillTwoManaUse())->_string.c_str()); // ìŠ¤í‚¬ 2 ë§ˆë‚˜ì†Œë¹„ëŸ‰
 	if (Hero::getInstance()->getSkillThreeUnlock())
-		_SkillThreeManaUse->setString(String::createWithFormat("%d", (int)Hero::getInstance()->getSkillThreeManaUse())->_string.c_str()); // ½ºÅ³ 3 ¸¶³ª¼Òºñ·®
+		_SkillThreeManaUse->setString(String::createWithFormat("%d", (int)Hero::getInstance()->getSkillThreeManaUse())->_string.c_str()); // ìŠ¤í‚¬ 3 ë§ˆë‚˜ì†Œë¹„ëŸ‰
 
-	// À¯´Ö ¼ÒÈ¯ ÄğÅ¸ÀÓÀ» º¸¿©ÁØ´Ù
+	// ìœ ë‹› ì†Œí™˜ ì¿¨íƒ€ì„ì„ ë³´ì—¬ì¤€ë‹¤
 	_mouseSummonsTimer->setPercentage((_mouseSummonsCollTime / _mouseSummonsMaxCollTime) * 100);
 	_bearSummonsTimer->setPercentage((_bearSummonsCollTime / _bearSummonsMaxCollTime) * 100);
 	_kangarooSummonsTimer->setPercentage((_kangarooSummonsCollTime / _kangarooSummonsMaxCollTime) * 100);
 
-	// ½ºÅ³ ÀÌÆåÆ® ¾×¼ÇÀÌ ºñÈ°¼ºÈ­ÀÏ‹ ½ºÅ³ÀÌÆåÆ®¸¦ °¡·ÁÁØ´Ù.
+	// ìŠ¤í‚¬ ì´í™íŠ¸ ì•¡ì…˜ì´ ë¹„í™œì„±í™”ì¼ë–ˆ ìŠ¤í‚¬ì´í™íŠ¸ë¥¼ ê°€ë ¤ì¤€ë‹¤.
 	SkillEffectVisible();
 
-	// ¹Ì´Ï¸Ê Æ÷ÀÎÆ®ÀÇ À§Ä¡¸¦ °»½Å
+	// ë¯¸ë‹ˆë§µ í¬ì¸íŠ¸ì˜ ìœ„ì¹˜ë¥¼ ê°±ì‹ 
 	MiniMap();
 
-	//À¯´Ö ¹öÇÁ!
+	//ìœ ë‹› ë²„í”„!
 	UnitBuff();
 
-	// ·¹º§¾÷
+	// ë ˆë²¨ì—…
 	LevelUp();
 
-	// ³Ø½ºÆ® ¹öÆ° È°¼ºÈ­
+	// ë„¥ìŠ¤íŠ¸ ë²„íŠ¼ í™œì„±í™”
 	NextButtonVisible();
 }
 
 void HeroControl::HeroManaRegen()
 {
-	// ¸¶³ª ¸®Á¨
+	// ë§ˆë‚˜ ë¦¬ì  
 	if (Hero::getInstance()->getMana() < Hero::getInstance()->getMaxMana())
 	{
 		Hero::getInstance()->setMana(Hero::getInstance()->getMana() + 1);
@@ -639,7 +647,7 @@ void HeroControl::HeroManaRegen()
 
 void HeroControl::HeroMeatRegen()
 {
-	// °í±â ¸®Á¨
+	// ê³ ê¸° ë¦¬ì  
 	if (Hero::getInstance()->getMeat() < Hero::getInstance()->getMaxMeat())
 	{
 		Hero::getInstance()->setMeat(Hero::getInstance()->getMeat() + 1);
@@ -648,9 +656,9 @@ void HeroControl::HeroMeatRegen()
 
 void HeroControl::UnitVecErase()
 {
-	// ÄÚµå ¼³¸í : bool°ªÀ¸·Î »ı»ç¿©ºÎ ¸¦ °áÁ¤ÇÏ¿© Á×À½»óÅÂÀÌ¸é
-	//	           ¾ÈÀüÇÏ°Ô ½ºÇÁ¶óÀÌÆ®ÀÇ ÀÚ½Ä(Ã¼·Â¹Ù)µé ºÎÅÍ Á¦°ÅÇÑµÚ
-	//			   removeself ¾×¼ÇÀ» ÀÌ¿ë(HeroUnit.cpp - 350line) ÇØ Á×´Â ¸ğ¼ÇÀÌ ³¡³ª¸é °´Ã¼(À¯´Ö)¸¦ »èÁ¦ÇØÁØ´Ù
+	// ì½”ë“œ ì„¤ëª… : boolê°’ìœ¼ë¡œ ìƒì‚¬ì—¬ë¶€ ë¥¼ ê²°ì •í•˜ì—¬ ì£½ìŒìƒíƒœì´ë©´
+	//	           ì•ˆì „í•˜ê²Œ ìŠ¤í”„ë¼ì´íŠ¸ì˜ ìì‹(ì²´ë ¥ë°”)ë“¤ ë¶€í„° ì œê±°í•œë’¤
+	//			   removeself ì•¡ì…˜ì„ ì´ìš©(HeroUnit.cpp - 350line) í•´ ì£½ëŠ” ëª¨ì…˜ì´ ëë‚˜ë©´ ê°ì²´(ìœ ë‹›)ë¥¼ ì‚­ì œí•´ì¤€ë‹¤
 	for (int i = 0; i < _heroUnitVec.size(); i++)
 	{
 		if (_heroUnitVec[i]->getDead() == true /*&& !_heroUnitVec[i]->getSprite()->getNumberOfRunningActions()*/)
@@ -671,10 +679,10 @@ void HeroControl::UnitVecErase()
 	}
 }
 
-// ÄğÅ¸ÀÓ °è»ê
+// ì¿¨íƒ€ì„ ê³„ì‚°
 void HeroControl::CoolTime()
 {
-	// »ıÁã ÄğÅ¸ÀÓ
+	// ìƒì¥ ì¿¨íƒ€ì„
 	if (_mouseSummonsCollTime <= 0.0f )
 	{
 		_mouseSummonsCollTime = 2.0f;
@@ -685,7 +693,7 @@ void HeroControl::CoolTime()
 		_mouseSummonsCollTime -= 0.04f;
 	}
 
-	// °õ ÄğÅ¸ÀÓ
+	// ê³° ì¿¨íƒ€ì„
 	if (_bearSummonsCollTime <= 0.0f)
 	{
 		_bearSummonsCollTime = 2.0f;
@@ -696,7 +704,7 @@ void HeroControl::CoolTime()
 		_bearSummonsCollTime -= 0.02f;
 	}
 
-	// Ä»°Å·ç ÄğÅ¸ÀÓ
+	// ìº¥ê±°ë£¨ ì¿¨íƒ€ì„
 	if (_kangarooSummonsCollTime <= 0.0f)
 	{
 		_kangarooSummonsCollTime = 2.0f;
@@ -707,7 +715,7 @@ void HeroControl::CoolTime()
 		_kangarooSummonsCollTime -= 0.01f;
 	}
 	
-	//»ıÁã ¹öÆ° È°¼ºÈ­
+	//ìƒì¥ ë²„íŠ¼ í™œì„±í™”
 	if (_mouseSummonsButtonActivation == true)
 	{
 		_mouseSummonsTimer->setZOrder(-5);
@@ -717,7 +725,7 @@ void HeroControl::CoolTime()
 		_mouseSummonsTimer->setZOrder(5);
 	}
 
-	// °õ ¹öÆ° È°¼ºÈ­
+	// ê³° ë²„íŠ¼ í™œì„±í™”
 	if (_bearSummonsButtonActivation == true)
 	{
 		_bearSummonsTimer->setZOrder(-5);
@@ -727,7 +735,7 @@ void HeroControl::CoolTime()
 		_bearSummonsTimer->setZOrder(5);
 	}
 
-	// Ä»°Å·ç ¹öÆ° È°¼ºÈ­
+	// ìº¥ê±°ë£¨ ë²„íŠ¼ í™œì„±í™”
 	if (_kangarooSummonsButtonActivation == true)
 	{
 		_kangarooSummonsTimer->setZOrder(-5);
@@ -752,7 +760,7 @@ void HeroControl::SkillEffectVisible()
 
 void HeroControl::MiniMap()
 {
-	// °ø½Ä : (¹Ì´Ï¸Ê °¡·Î±æÀÌ / (¸ÊÀüÃ¼±æÀÌ / È÷¾î·Î xÁÂÇ¥)) + ±æÀÌº¸Á¤
+	// ê³µì‹ : (ë¯¸ë‹ˆë§µ ê°€ë¡œê¸¸ì´ / (ë§µì „ì²´ê¸¸ì´ / íˆì–´ë¡œ xì¢Œí‘œ)) + ê¸¸ì´ë³´ì •
 	_miniMapPointer->setPosition(160 / (1024 / Hero::getInstance()->getHero()->getPositionX()) + 10, 17);
 }
 
@@ -779,7 +787,7 @@ void HeroControl::LevelUp()
 		Hero::getInstance()->setMaxMeat(Hero::getInstance()->getMaxMeat() + 10);
 		Hero::getInstance()->setMaxMana(Hero::getInstance()->getMaxMana() + 5);
 
-		// ·¹º§¾÷ ÅØ½ºÆ®, ³¯°³ ¾×¼Ç
+		// ë ˆë²¨ì—… í…ìŠ¤íŠ¸, ë‚ ê°œ ì•¡ì…˜
 		_levelUpText->runAction(Sequence::create(ScaleTo::create(0.1f, 0.5, 0.5),DelayTime::create(2.4), MoveBy::create(0.2,Vec2(0,200)), nullptr));
 
 		_levelUpWingL->runAction(Sequence::create(MoveBy::create(0.1f, Vec2(-55, 0)), WingActL, WingActL->reverse(), WingActL, WingActL->reverse(), WingActL, WingActL->reverse(),
@@ -807,7 +815,7 @@ void HeroControl::UnitBuff()
 {
 	Hero::getInstance()->getHeroBuffOra()->setPosition(Hero::getInstance()->getHero()->getPosition().x, Hero::getInstance()->getHero()->getPosition().y - 75);
 	 
-	// È÷¾î·Î ¹öÇÁ ¹üÀ§ ¾È¿¡ÀÖÀ¸¸é ¹öÇÁÈ°¼ºÈ­
+	// íˆì–´ë¡œ ë²„í”„ ë²”ìœ„ ì•ˆì—ìˆìœ¼ë©´ ë²„í”„í™œì„±í™”
 	for (int i = 0; i < _heroUnitVec.size(); i++)
 	{
 		if (_heroUnitVec[i]->getDead())
@@ -840,7 +848,7 @@ void HeroControl::NextButtonVisible()
 
 bool HeroControl::onTouchBegan(Touch * touch, Event * event)
 {
-	// ÁÂ¿ì ÀÌµ¿
+	// ì¢Œìš° ì´ë™
 	if (_leftButton->getBoundingBox().containsPoint(touch->getLocation())
 		&& Hero::getInstance()->getStageStart() && !Hero::getInstance()->getStageClear())
 	{
@@ -860,14 +868,14 @@ bool HeroControl::onTouchBegan(Touch * touch, Event * event)
 		_right = true;
 		_rightButton->setSpriteFrame("btn_right_down.png");
 	}
-	// È÷¾î·Î ´ë±â
+	// íˆì–´ë¡œ ëŒ€ê¸°
 	if (Hero::getInstance()->getHero()->getNumberOfRunningActionsByTag(Waiting))
 	{
 		Hero::getInstance()->getHero()->stopActionByTag(Waiting);
 		Hero::getInstance()->getWeapon1()->stopActionByTag(HammerWaiting);
 	}
 
-	// ½ºÅ³ 1 Å¬¸¯½Ã Çàµ¿
+	// ìŠ¤í‚¬ 1 í´ë¦­ì‹œ í–‰ë™
 	if (_skillOneButton->getBoundingBox().containsPoint(touch->getLocation())
 		&& Hero::getInstance()->getSkillOneUnlock() && !Hero::getInstance()->getStageClear())
 	{
@@ -875,13 +883,13 @@ bool HeroControl::onTouchBegan(Touch * touch, Event * event)
 
 		if (Hero::getInstance()->getMana() >= Hero::getInstance()->getSkillOneManaUse())
 		{
-			Hero::getInstance()->setHammerKind(°í¹«¸ÁÄ¡);
+			Hero::getInstance()->setHammerKind(ê³ ë¬´ë§ì¹˜);
 			Hero::getInstance()->setMana(Hero::getInstance()->getMana() - Hero::getInstance()->getSkillOneManaUse());
-			Hero::getInstance()->getHero()->runAction(Hero::getInstance()->getAttackAction()->clone()); // °ø°İ ¸ğ¼Ç ½ÇÇà
-			Hero::getInstance()->getWeapon1()->runAction(Hero::getInstance()->HammerAttackAction(Hero::getInstance()->getHammerKind())->clone()); // °ø°İ ¸ğ¼Ç ½ÇÇà
-			Hero::getInstance()->getSkillEffectBox1()->runAction(Hero::getInstance()->HammerAttackEffectA(Hero::getInstance()->getHammerKind())->clone()); // ½ºÅ³A ÀÌÆåÆ® ¾Ö´Ï¸ŞÀÌ¼Ç ½ÇÇà
+			Hero::getInstance()->getHero()->runAction(Hero::getInstance()->getAttackAction()->clone()); // ê³µê²© ëª¨ì…˜ ì‹¤í–‰
+			Hero::getInstance()->getWeapon1()->runAction(Hero::getInstance()->HammerAttackAction(Hero::getInstance()->getHammerKind())->clone()); // ê³µê²© ëª¨ì…˜ ì‹¤í–‰
+			Hero::getInstance()->getSkillEffectBox1()->runAction(Hero::getInstance()->HammerAttackEffectA(Hero::getInstance()->getHammerKind())->clone()); // ìŠ¤í‚¬A ì´í™íŠ¸ ì• ë‹ˆë©”ì´ì…˜ ì‹¤í–‰
 
-			// ½ºÅ³ Åõ»çÃ¼ °´Ã¼¸¦ ¸¸µé¾î ¹éÅÍ¿¡ Ãß°¡
+			// ìŠ¤í‚¬ íˆ¬ì‚¬ì²´ ê°ì²´ë¥¼ ë§Œë“¤ì–´ ë°±í„°ì— ì¶”ê°€
 			_missileCollision = new MissileCollision(_layer, Hero::getInstance()->getMoveWay(), Hero::getInstance()->getHero()->getPosition(), Hero::getInstance()->getHero()->getZOrder());
 			_missileCollisionVec.push_back(_missileCollision);
 
@@ -889,7 +897,7 @@ bool HeroControl::onTouchBegan(Touch * touch, Event * event)
 		}
 	}
 
-	// ½ºÅ³ 2 Å¬¸¯½Ã Çàµ¿
+	// ìŠ¤í‚¬ 2 í´ë¦­ì‹œ í–‰ë™
 	if (_skillTwoButton->getBoundingBox().containsPoint(touch->getLocation()) 
 		&& Hero::getInstance()->getSkillTwoUnlock() && !Hero::getInstance()->getStageClear())
 	{
@@ -897,19 +905,19 @@ bool HeroControl::onTouchBegan(Touch * touch, Event * event)
 
 		if (Hero::getInstance()->getMana() >= Hero::getInstance()->getSkillTwoManaUse())
 		{
-			Hero::getInstance()->setHammerKind(È¸º¹¸ÁÄ¡);
+			Hero::getInstance()->setHammerKind(íšŒë³µë§ì¹˜);
 			Hero::getInstance()->setMana(Hero::getInstance()->getMana() - Hero::getInstance()->getSkillTwoManaUse());
-			Hero::getInstance()->getHero()->runAction(Hero::getInstance()->getAttackAction()->clone()); // °ø°İ ¸ğ¼Ç ½ÇÇà
-			Hero::getInstance()->getWeapon1()->runAction(Hero::getInstance()->HammerAttackAction(Hero::getInstance()->getHammerKind())->clone()); // °ø°İ ¸ğ¼Ç ½ÇÇà
-			Hero::getInstance()->getSkillEffectBox1()->runAction(Hero::getInstance()->HammerAttackEffectA(Hero::getInstance()->getHammerKind())->clone()); // ½ºÅ³A ÀÌÆåÆ® ¾Ö´Ï¸ŞÀÌ¼Ç ½ÇÇà
-			Hero::getInstance()->getSkillEffectBox2()->runAction(Hero::getInstance()->HammerAttackEffectB(Hero::getInstance()->getHammerKind())->clone()); // ½ºÅ³B ÀÌÆåÆ® ¾Ö´Ï¸ŞÀÌ¼Ç ½ÇÇà
-			Hero::getInstance()->getSkillEffectBox3()->runAction(Hero::getInstance()->HammerAttackEffectC(Hero::getInstance()->getHammerKind())->clone()); // ½ºÅ³C ÀÌÆåÆ® ¾Ö´Ï¸ŞÀÌ¼Ç ½ÇÇà
+			Hero::getInstance()->getHero()->runAction(Hero::getInstance()->getAttackAction()->clone()); // ê³µê²© ëª¨ì…˜ ì‹¤í–‰
+			Hero::getInstance()->getWeapon1()->runAction(Hero::getInstance()->HammerAttackAction(Hero::getInstance()->getHammerKind())->clone()); // ê³µê²© ëª¨ì…˜ ì‹¤í–‰
+			Hero::getInstance()->getSkillEffectBox1()->runAction(Hero::getInstance()->HammerAttackEffectA(Hero::getInstance()->getHammerKind())->clone()); // ìŠ¤í‚¬A ì´í™íŠ¸ ì• ë‹ˆë©”ì´ì…˜ ì‹¤í–‰
+			Hero::getInstance()->getSkillEffectBox2()->runAction(Hero::getInstance()->HammerAttackEffectB(Hero::getInstance()->getHammerKind())->clone()); // ìŠ¤í‚¬B ì´í™íŠ¸ ì• ë‹ˆë©”ì´ì…˜ ì‹¤í–‰
+			Hero::getInstance()->getSkillEffectBox3()->runAction(Hero::getInstance()->HammerAttackEffectC(Hero::getInstance()->getHammerKind())->clone()); // ìŠ¤í‚¬C ì´í™íŠ¸ ì• ë‹ˆë©”ì´ì…˜ ì‹¤í–‰
 
 			AudioEngine::play2d("Sound/heal.mp3", false, 1.0f);
 		}
 	}
 
-	// ½ºÅ³ 3 Å¬¸¯½Ã Çàµ¿
+	// ìŠ¤í‚¬ 3 í´ë¦­ì‹œ í–‰ë™
 	if (_skillThreeButton->getBoundingBox().containsPoint(touch->getLocation())
 		&& Hero::getInstance()->getSkillThreeUnlock() && !Hero::getInstance()->getStageClear())
 	{
@@ -917,17 +925,17 @@ bool HeroControl::onTouchBegan(Touch * touch, Event * event)
 
 		if (Hero::getInstance()->getMana() >= Hero::getInstance()->getSkillThreeManaUse())
 		{
-			Hero::getInstance()->setHammerKind(½Ä·®¸ÁÄ¡);
+			Hero::getInstance()->setHammerKind(ì‹ëŸ‰ë§ì¹˜);
 			Hero::getInstance()->setMana(Hero::getInstance()->getMana() - Hero::getInstance()->getSkillThreeManaUse());
-			Hero::getInstance()->getHero()->runAction(Hero::getInstance()->getAttackAction()->clone()); // °ø°İ ¸ğ¼Ç ½ÇÇà
-			Hero::getInstance()->getWeapon1()->runAction(Hero::getInstance()->HammerAttackAction(Hero::getInstance()->getHammerKind())->clone()); // °ø°İ ¸ğ¼Ç ½ÇÇà
-			Hero::getInstance()->getSkillEffectBox1()->runAction(Hero::getInstance()->HammerAttackEffectA(Hero::getInstance()->getHammerKind())->clone()); // ½ºÅ³A ÀÌÆåÆ® ¾Ö´Ï¸ŞÀÌ¼Ç ½ÇÇà
+			Hero::getInstance()->getHero()->runAction(Hero::getInstance()->getAttackAction()->clone()); // ê³µê²© ëª¨ì…˜ ì‹¤í–‰
+			Hero::getInstance()->getWeapon1()->runAction(Hero::getInstance()->HammerAttackAction(Hero::getInstance()->getHammerKind())->clone()); // ê³µê²© ëª¨ì…˜ ì‹¤í–‰
+			Hero::getInstance()->getSkillEffectBox1()->runAction(Hero::getInstance()->HammerAttackEffectA(Hero::getInstance()->getHammerKind())->clone()); // ìŠ¤í‚¬A ì´í™íŠ¸ ì• ë‹ˆë©”ì´ì…˜ ì‹¤í–‰
 
 			AudioEngine::play2d("Sound/food.mp3", false, 1.0f);
 		}
 	}
 
-	// »ıÁã ¼ÒÈ¯ ¹öÆ°
+	// ìƒì¥ ì†Œí™˜ ë²„íŠ¼
 	if (_mouseSummonsButton->getBoundingBox().containsPoint(touch->getLocation())
 		&& Hero::getInstance()->getUnitOneUnlock() && !Hero::getInstance()->getStageClear())
 	{
@@ -936,16 +944,16 @@ bool HeroControl::onTouchBegan(Touch * touch, Event * event)
 			_mouseSummonsClick = true;
 			_mouseSummonsButtonActivation = false;
 
-			_heroUnit = new HeroUnit(_scene, »ıÁã, _layer,_dungeon);
+			_heroUnit = new HeroUnit(_scene, ìƒì¥, _layer,_dungeon);
 			_heroUnitVec.push_back(_heroUnit);
 
 			Hero::getInstance()->setMeat(Hero::getInstance()->getMeat() - 10);
 
-			_audioUnitSommons = AudioEngine::play2d("Sound/unit_create.mp3", false, 1.f); // ¼ÒÈ¯¹öÆ° Å¬¸¯ »ç¿îµå
+			_audioUnitSommons = AudioEngine::play2d("Sound/unit_create.mp3", false, 1.f); // ì†Œí™˜ë²„íŠ¼ í´ë¦­ ì‚¬ìš´ë“œ
 		}
 	}
 
-	// °õ ¼ÒÈ¯ ¹öÆ°
+	// ê³° ì†Œí™˜ ë²„íŠ¼
 	if (_bearSummonsButton->getBoundingBox().containsPoint(touch->getLocation()) 
 		&& Hero::getInstance()->getUnitTwoUnlock() && !Hero::getInstance()->getStageClear())
 	{
@@ -954,16 +962,16 @@ bool HeroControl::onTouchBegan(Touch * touch, Event * event)
 			_bearSummonsClick = true;
 			_bearSummonsButtonActivation = false;
 
-			_heroUnit = new HeroUnit(_scene, °õ, _layer, _dungeon);
+			_heroUnit = new HeroUnit(_scene, ê³°, _layer, _dungeon);
 			_heroUnitVec.push_back(_heroUnit);
 
 			Hero::getInstance()->setMeat(Hero::getInstance()->getMeat() - 30);
 
-			_audioUnitSommons = AudioEngine::play2d("Sound/unit_create.mp3", false, 1.f); // ¼ÒÈ¯¹öÆ° Å¬¸¯ »ç¿îµå
+			_audioUnitSommons = AudioEngine::play2d("Sound/unit_create.mp3", false, 1.f); // ì†Œí™˜ë²„íŠ¼ í´ë¦­ ì‚¬ìš´ë“œ
 		}
 	}
 
-	// Ä»°Å·ç ¼ÒÈ¯ ¹öÆ°
+	// ìº¥ê±°ë£¨ ì†Œí™˜ ë²„íŠ¼
 	if (_kangarooSummonsButton->getBoundingBox().containsPoint(touch->getLocation()) 
 		&& Hero::getInstance()->getUnitThreeUnlock() && !Hero::getInstance()->getStageClear())
 	{
@@ -972,16 +980,16 @@ bool HeroControl::onTouchBegan(Touch * touch, Event * event)
 			_kangarooSummonsClick = true;
 			_kangarooSummonsButtonActivation = false;
 
-			_heroUnit = new HeroUnit(_scene, Ä»°Å·ç, _layer, _dungeon);
+			_heroUnit = new HeroUnit(_scene, ìº¥ê±°ë£¨, _layer, _dungeon);
 			_heroUnitVec.push_back(_heroUnit);
 
 			Hero::getInstance()->setMeat(Hero::getInstance()->getMeat() - 40);
 
-			_audioUnitSommons = AudioEngine::play2d("Sound/unit_create.mp3", false, 1.f); // ¼ÒÈ¯¹öÆ° Å¬¸¯ »ç¿îµå
+			_audioUnitSommons = AudioEngine::play2d("Sound/unit_create.mp3", false, 1.f); // ì†Œí™˜ë²„íŠ¼ í´ë¦­ ì‚¬ìš´ë“œ
 		}
 	}
 
-	// Á¤Áö ¹öÆ°
+	// ì •ì§€ ë²„íŠ¼
 	if (_pauseButton->getBoundingBox().containsPoint(touch->getLocation())
 		&& !Hero::getInstance()->getStageClear() && !_PauseClick)
 	{
@@ -1012,7 +1020,7 @@ bool HeroControl::onTouchBegan(Touch * touch, Event * event)
 		Director::getInstance()->pause();
 	}
 
-	// Pause ½Ã Resume ¹öÆ° Å¬¸¯½Ã
+	// Pause ì‹œ Resume ë²„íŠ¼ í´ë¦­ì‹œ
 	if (_PauseClick)
 	{
 		if (_pauseResumeButton->getBoundingBox().containsPoint(touch->getLocation()))
@@ -1028,7 +1036,7 @@ bool HeroControl::onTouchBegan(Touch * touch, Event * event)
 		}
 	}
 
-	// ³Ø½ºÆ® ¹öÆ°
+	// ë„¥ìŠ¤íŠ¸ ë²„íŠ¼
 	if (NextButton->getBoundingBox().containsPoint(touch->getLocation()) && Hero::getInstance()->getStageClear())
 	{
 		Hero::getInstance()->setSceneChange(true);

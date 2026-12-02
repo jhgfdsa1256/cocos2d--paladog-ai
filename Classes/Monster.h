@@ -1,23 +1,23 @@
-#pragma once
+ï»¿#pragma once
 #include "cocos_framework.h"
 #include "Hero.h"
 #include "HeroUnit.h"
 
 enum Mob {
-	ÀÏ¹İ¹Ì¶ó,
-	±¤ºÎÁ»ºñ,
-	ÀÏ¹İÁ»ºñ,
-	ÇÎÅ©¹Ì¶ó,
-	°­È­Á»ºñ,
-	Á»ºñÅ·
+	ì¼ë°˜ë¯¸ë¼,
+	ê´‘ë¶€ì¢€ë¹„,
+	ì¼ë°˜ì¢€ë¹„,
+	í•‘í¬ë¯¸ë¼,
+	ê°•í™”ì¢€ë¹„,
+	ì¢€ë¹„í‚¹
 };
 
 class Monster : Scene
 {
 	enum STATE {
-		WALK, //ÀÌµ¿
-		ATTACK, //°ø°İ
-		DEAD //Á×À½
+		WALK, //ì´ë™
+		ATTACK, //ê³µê²©
+		DEAD //ì£½ìŒ
 	};
 
 	Scene* _scene;
@@ -32,33 +32,33 @@ class Monster : Scene
 	ProgressTimer* _monsterHpBar;
 	Sprite* _monsterHpBarBack;
 
-	char* _monsterCode; //¸ó½ºÅÍ Å°°ª
-	STATE _state; //¸ó½ºÅÍ »óÅÂ°ª
+	char* _monsterCode; //ëª¬ìŠ¤í„° í‚¤ê°’
+	STATE _state; //ëª¬ìŠ¤í„° ìƒíƒœê°’
 
 	bool _moveChange;
 
-	int _atkMaxFrame; //°ø°İ ¸ğ¼Ç ÃÖ´ë ÇÁ·¹ÀÓ ¼ö
+	int _atkMaxFrame; //ê³µê²© ëª¨ì…˜ ìµœëŒ€ í”„ë ˆì„ ìˆ˜
 
-	float _hpm, _hp; //¸ó½ºÅÍ ÃÖ´ë Ã¼·Â, ÇöÀç Ã¼·Â
-	float _atk; //¸ó½ºÅÍ °ø°İ·Â
-	float _speed; //¸ó½ºÅÍ ÀÌµ¿¼Óµµ
-	float _delay; //¸ó½ºÅÍ °ø°İ¼Óµµ
-	float _range; //¸ó½ºÅÍ °ø°İ¹üÀ§
+	float _hpm, _hp; //ëª¬ìŠ¤í„° ìµœëŒ€ ì²´ë ¥, í˜„ì¬ ì²´ë ¥
+	float _atk; //ëª¬ìŠ¤í„° ê³µê²©ë ¥
+	float _speed; //ëª¬ìŠ¤í„° ì´ë™ì†ë„
+	float _delay; //ëª¬ìŠ¤í„° ê³µê²©ì†ë„
+	float _range; //ëª¬ìŠ¤í„° ê³µê²©ë²”ìœ„
 	int _time;
-	int _exp; //¸ó½ºÅÍ Ã³Ä¡ ½Ã È¹µæ °æÇèÄ¡
-	int _money; //¸ó½ºÅÍ Ã³Ä¡ ½Ã È¹µæ ¸Ó´Ï
+	int _exp; //ëª¬ìŠ¤í„° ì²˜ì¹˜ ì‹œ íšë“ ê²½í—˜ì¹˜
+	int _money; //ëª¬ìŠ¤í„° ì²˜ì¹˜ ì‹œ íšë“ ë¨¸ë‹ˆ
 
-	int _isAttackDelay;//°ø°İµô·¹ÀÌ Ã¼Å©
-	bool _isRemove; //¸ó½ºÅÍ »èÁ¦
-	float _isSummonX; //¸ó½ºÅÍ ¼ÒÈ¯ÁÂÇ¥
-	int _unitAttack; //°ø°İÇÒ À¯´Ö ¹øÈ£
-	bool _isBossDead; //º¸½º Á×À½ ¿©ºÎ
+	int _isAttackDelay;//ê³µê²©ë”œë ˆì´ ì²´í¬
+	bool _isRemove; //ëª¬ìŠ¤í„° ì‚­ì œ
+	float _isSummonX; //ëª¬ìŠ¤í„° ì†Œí™˜ì¢Œí‘œ
+	int _unitAttack; //ê³µê²©í•  ìœ ë‹› ë²ˆí˜¸
+	bool _isBossDead; //ë³´ìŠ¤ ì£½ìŒ ì—¬ë¶€
 
 public:
 	Monster(Scene* scene, Layer* layer, vector<HeroUnit*> unit, Mob mob);
 
 	void MonsterMove();
-	void Hit(float atk); //¸Å°³ º¯¼ö¿¡ °ø°İ·Â »ğÀÔ
+	void Hit(float atk); //ë§¤ê°œ ë³€ìˆ˜ì— ê³µê²©ë ¥ ì‚½ì…
 	void setSummunPositionX(float x);
 	void setUnit(vector<HeroUnit*> unit) { _unit = unit; }
 	void setUnitAttack() { _unitAttack = -1; }
@@ -78,9 +78,9 @@ public:
 	bool getIsBossDead() { return _isBossDead; }
 
 private:
-	void Walk(); //¸ó½ºÅÍ ÀÌµ¿
-	void Attack(); //¸ó½ºÅÍ °ø°İ
-	void ZomkingSummon(); //Á»ºñÅ· ¼ÒÈ¯¼ú
-	void ZomkingSummonRemove(); //Á»ºñÅ· ¼ÒÈ¯¼ú ÇØÁ¦
-	void Dead(); //¸ó½ºÅÍ Á×À½
+	void Walk(); //ëª¬ìŠ¤í„° ì´ë™
+	void Attack(); //ëª¬ìŠ¤í„° ê³µê²©
+	void ZomkingSummon(); //ì¢€ë¹„í‚¹ ì†Œí™˜ìˆ 
+	void ZomkingSummonRemove(); //ì¢€ë¹„í‚¹ ì†Œí™˜ìˆ  í•´ì œ
+	void Dead(); //ëª¬ìŠ¤í„° ì£½ìŒ
 };

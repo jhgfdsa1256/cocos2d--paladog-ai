@@ -1,4 +1,4 @@
-#include "ServiceScene.h"
+ï»¿#include "ServiceScene.h"
 
 ServiceScene::ServiceScene(Scene * scene)
 {
@@ -8,7 +8,7 @@ ServiceScene::ServiceScene(Scene * scene)
 	_cache->addSpriteFramesWithFile("Player/stage image/get_ready.plist");
 	_cache->addSpriteFramesWithFile("Player/stage image/stage_clear_texture.plist");
 
-	// °Ù ·¹µð ºÎºÐ
+	// ê²Ÿ ë ˆë”” ë¶€ë¶„
 	_getReadyBack1 = Sprite::createWithSpriteFrameName("getready_back.png");
 	_getReadyBack1->setPosition(150, 0);
 	_getReadyBack1->setScaleX(2.3);
@@ -34,7 +34,7 @@ ServiceScene::ServiceScene(Scene * scene)
 	_getReadyFont->setOpacity(0);
 	scene->addChild(_getReadyFont);
 
-	// ½ºÅ×ÀÌÁö Å¬¸®¾îºÎºÐ
+	// ìŠ¤í…Œì´ì§€ í´ë¦¬ì–´ë¶€ë¶„
 	auto TextLayer = Layer::create();
 	TextLayer->setPosition(0, 0);
 	scene->addChild(TextLayer, 1000);

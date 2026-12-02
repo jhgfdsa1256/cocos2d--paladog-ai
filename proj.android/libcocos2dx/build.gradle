@@ -1,0 +1,41 @@
+// Wraps the engine's Java sources (cocos2d/cocos/platform/android/java)
+// without modifying the engine folder.
+plugins {
+    id 'com.android.library'
+}
+
+def engineJava = "${rootDir}/../cocos2d/cocos/platform/android/java"
+
+android {
+    namespace 'org.cocos2dx.lib'
+    compileSdk PROP_COMPILE_SDK_VERSION.toInteger()
+
+    defaultConfig {
+        minSdk PROP_MIN_SDK_VERSION.toInteger()
+        consumerProguardFiles 'proguard-rules.pro'
+    }
+
+    sourceSets.main {
+        java.srcDirs = ["${engineJava}/src"]
+        aidl.srcDirs = ["${engineJava}/src"]
+        manifest.srcFile 'AndroidManifest.xml'
+    }
+
+    buildFeatures {
+        aidl true
+        buildConfig false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+dependencies {
+    api fileTree(dir: "${engineJava}/libs", include: ['*.jar'])
+}

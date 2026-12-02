@@ -1,4 +1,4 @@
-#include "MindForest_Stage1.h"
+ï»¿#include "MindForest_Stage1.h"
 #include "MapMindForestScene.h"
 
 bool MindForest_Stage1::_isComplete = false;
@@ -17,8 +17,8 @@ bool MindForest_Stage1::init() {
 	_bgLayer = Layer::create();
 	this->addChild(_bgLayer, -100);
 
-	Hero::getInstance()->createHeroInfo(this, _bgLayer); // ÇÃ·¹ÀÌ¾îÀÇ ½Ì±ÛÅæ °´Ã¼ »ı¼º
-	_dungeon = new Dungeon(this, _bgLayer, 10000.0f); //3¹øÂ° ÀÎÀÚ¿¡ Ã¼·Â ³ÖÀ½
+	Hero::getInstance()->createHeroInfo(this, _bgLayer); // í”Œë ˆì´ì–´ì˜ ì‹±ê¸€í†¤ ê°ì²´ ìƒì„±
+	_dungeon = new Dungeon(this, _bgLayer, 10000.0f); //3ë²ˆì§¸ ì¸ìì— ì²´ë ¥ ë„£ìŒ
 	_heroControl = new HeroControl(this, _bgLayer, _dungeon);
 	_servecScene = new ServiceScene(this);
 
@@ -26,16 +26,16 @@ bool MindForest_Stage1::init() {
 	this->schedule(schedule_selector(MindForest_Stage1::HeroManaRegen), Hero::getInstance()->getManaRegenSpeed());
 	this->schedule(schedule_selector(MindForest_Stage1::HeroMeatRegen), Hero::getInstance()->getMeatRegenSpeed());
 	
-	 //¹è°æÀÌ¹ÌÁö plist
+	 //ë°°ê²½ì´ë¯¸ì§€ plist
 	_cache = SpriteFrameCache::getInstance();
 	_cache->addSpriteFramesWithFile("UI/Background/background_00.plist");
 
-	// ¹è°æÀÌ¹ÌÁö ¸¸µé±â.
+	// ë°°ê²½ì´ë¯¸ì§€ ë§Œë“¤ê¸°.
 	_backGround1 = Sprite::createWithSpriteFrameName("background_00_a.png");
 	_backGround1->setPosition({ 0,525 });
 	_backGround1->setAnchorPoint({ 0,1 });
 
-	// ÀÌ¹ÌÁö°¡ Âª¾Æ¼­ ¿©·¯Àå ºÙÈû
+	// ì´ë¯¸ì§€ê°€ ì§§ì•„ì„œ ì—¬ëŸ¬ì¥ ë¶™í˜
 	_backGround2 = Sprite::createWithSpriteFrameName("background_00_b.png");
 	_backGround2->setPosition({ 0,525 });
 	_backGround2->setAnchorPoint({ 0,1 });
@@ -47,7 +47,7 @@ bool MindForest_Stage1::init() {
 	_backGround3->setPosition({ 0,525 });
 	_backGround3->setAnchorPoint({ 0,1 });
 
-	// ÀÌ¹ÌÁö°¡ Âª¾Æ¼­ ¿©·¯Àå ºÙÈû
+	// ì´ë¯¸ì§€ê°€ ì§§ì•„ì„œ ì—¬ëŸ¬ì¥ ë¶™í˜
 	_backGround3_1 = Sprite::createWithSpriteFrameName("background_00_c.png");
 	_backGround3_1->setPosition({ 480,525 });
 	_backGround3_1->setAnchorPoint({ 0,1 });
@@ -55,7 +55,7 @@ bool MindForest_Stage1::init() {
 	_backGround3_2->setPosition({ 960,525 });
 	_backGround3_2->setAnchorPoint({ 0,1 });
 
-	 //ÀÌ¹ÌÁö°¡ ¸¸³ª´Â °¡ÀåÀÚ¸®¿¡ °ËÀº¼±ÀÌ »ı±â´Â Çö»óÀ» ¹æÁö
+	 //ì´ë¯¸ì§€ê°€ ë§Œë‚˜ëŠ” ê°€ì¥ìë¦¬ì— ê²€ì€ì„ ì´ ìƒê¸°ëŠ” í˜„ìƒì„ ë°©ì§€
 	_backGround1->getTexture()->setAliasTexParameters();
 	_backGround2->getTexture()->setAliasTexParameters();
 	_backGround2_1->getTexture()->setAliasTexParameters();
@@ -63,7 +63,7 @@ bool MindForest_Stage1::init() {
 	_backGround3_1->getTexture()->setAliasTexParameters();
 	_backGround3_2->getTexture()->setAliasTexParameters();
 
-	// ¹è°æ·¹ÀÌ¾î¿¡ Ãß°¡
+	// ë°°ê²½ë ˆì´ì–´ì— ì¶”ê°€
 	_bgLayer->addChild(_backGround1, -1000);
 	_bgLayer->addChild(_backGround2, -1010);
 	_bgLayer->addChild(_backGround2_1, -1010);
@@ -71,10 +71,10 @@ bool MindForest_Stage1::init() {
 	_bgLayer->addChild(_backGround3_1, -1020);
 	_bgLayer->addChild(_backGround3_2, -1020);
 	
-	// Follow ¾×¼ÇÀ¸·Î È­¸éÀÌµ¿±¸Çö
+	// Follow ì•¡ì…˜ìœ¼ë¡œ í™”ë©´ì´ë™êµ¬í˜„
 	_bgLayer->runAction(Follow::create(Hero::getInstance()->getHero(), Rect(0, 0, 1024, 512)));
 	
-	// °Ù ·¹µğ È­¸é
+	// ê²Ÿ ë ˆë”” í™”ë©´
 	_servecScene->GetReady();
 
 	BgSoundClear = false;
@@ -106,25 +106,25 @@ void MindForest_Stage1::tick(float delta)
 	{
 		_heroControl->getHeroUnitVec()[i]->BringMonsterVec(_monster);
 
-		// Èú ½ºÅ³ »ç¿ë½Ã ÀÛµ¿
+		// í ìŠ¤í‚¬ ì‚¬ìš©ì‹œ ì‘ë™
 		if (Hero::getInstance()->getIsHealing())
 			_heroControl->getHeroUnitVec()[i]->Healing();
 	}
 
-	// ¸ğµç °´Ã¼ÀÇ ÈúÀÌ ³¡³ª¸é Èú ½ºÅ³ ºñÈ°¼ºÈ­ »óÅÂ·Î µ¹·ÁÁÜ
+	// ëª¨ë“  ê°ì²´ì˜ íì´ ëë‚˜ë©´ í ìŠ¤í‚¬ ë¹„í™œì„±í™” ìƒíƒœë¡œ ëŒë ¤ì¤Œ
 	Hero::getInstance()->setIsHealing(false);
 
-	// ½ºÅ³ 1 ¹Ì»çÀÏ °ú ¸ó½ºÅÍ À¯´Ö Ãæµ¹ Ã³¸®
+	// ìŠ¤í‚¬ 1 ë¯¸ì‚¬ì¼ ê³¼ ëª¬ìŠ¤í„° ìœ ë‹› ì¶©ëŒ ì²˜ë¦¬
 	for (int i = 0; i < _heroControl->getMissileCollisionVec().size(); i++)
 	{
 		_heroControl->getMissileCollisionVec()[i]->BringMonsterVec(_monster, _dungeon);
 	}
 	
-	_heroControl->HeroMove(_dungeon); // È÷¾î·Î °¢Á¾ Á¶ÀÛ
-	_heroControl->UnitVecErase(); // À¯´Ö¹éÅÍ »èÁ¦
-	_heroControl->CoolTime(); // ÄğÅ¸ÀÓ °è»ê
+	_heroControl->HeroMove(_dungeon); // íˆì–´ë¡œ ê°ì¢… ì¡°ì‘
+	_heroControl->UnitVecErase(); // ìœ ë‹›ë°±í„° ì‚­ì œ
+	_heroControl->CoolTime(); // ì¿¨íƒ€ì„ ê³„ì‚°
 
-	// ½ºÅ×ÀÌÁö Å¬¸®¾î È­¸é
+	// ìŠ¤í…Œì´ì§€ í´ë¦¬ì–´ í™”ë©´
 	_servecScene->StageClear();
 
 	if (_dungeon->getHp() <= 0)
@@ -137,7 +137,7 @@ void MindForest_Stage1::tick(float delta)
 		}
 	}
 
-	// ¾À ÀüÈ¯
+	// ì”¬ ì „í™˜
 	if (Hero::getInstance()->getSceneChange())
 	{
 		AudioEngine::stopAll();
@@ -152,23 +152,23 @@ void MindForest_Stage1::tick(float delta)
 void MindForest_Stage1::HeroManaRegen(float delta)
 {
 	if (Hero::getInstance()->getStageStart() && !Hero::getInstance()->getStageClear())
-		_heroControl->HeroManaRegen(); // ¸¶³ª¸®Á¨
+		_heroControl->HeroManaRegen(); // ë§ˆë‚˜ë¦¬ì  
 }
 
 void MindForest_Stage1::HeroMeatRegen(float delta)
 {
 	if (Hero::getInstance()->getStageStart() && !Hero::getInstance()->getStageClear())
-		_heroControl->HeroMeatRegen(); // °í±â¸®Á¨
+		_heroControl->HeroMeatRegen(); // ê³ ê¸°ë¦¬ì  
 }
 
 void MindForest_Stage1::MonsterTick()
 {
 	if (!_dungeon->getIsCrash()) {
 		if (rand() % 300 == 0) {
-			_monster.push_back(new Monster(this, _bgLayer, _heroControl->getHeroUnitVec(), Mob::ÀÏ¹İÁ»ºñ));
+			_monster.push_back(new Monster(this, _bgLayer, _heroControl->getHeroUnitVec(), Mob::ì¼ë°˜ì¢€ë¹„));
 		}
 		if (rand() % 1500 == 0) {
-			_monster.push_back(new Monster(this, _bgLayer, _heroControl->getHeroUnitVec(), Mob::°­È­Á»ºñ));
+			_monster.push_back(new Monster(this, _bgLayer, _heroControl->getHeroUnitVec(), Mob::ê°•í™”ì¢€ë¹„));
 		}
 	}
 	for (int i = 0; i < _monster.size(); i++) {

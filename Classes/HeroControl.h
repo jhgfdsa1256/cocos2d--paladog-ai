@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "cocos_framework.h"
 #include "Hero.h"
@@ -10,52 +10,52 @@
 
 class HeroControl : Scene
 {
-	SpriteFrameCache* cache; // Ä³½Ã
-	HeroUnit* _heroUnit; // È÷¾î·Î À¯´Ö°´Ã¼
-	Dungeon* _dungeon; // ¸ó½ºÅÍ ±âÁöÃ¼·Â °¡Áö°í¿À±âÀ§ÇØ¼­
+	SpriteFrameCache* cache; // ìºì‹œ
+	HeroUnit* _heroUnit; // íˆì–´ë¡œ ìœ ë‹›ê°ì²´
+	Dungeon* _dungeon; // ëª¬ìŠ¤í„° ê¸°ì§€ì²´ë ¥ ê°€ì§€ê³ ì˜¤ê¸°ìœ„í•´ì„œ
 	MissileCollision* _missileCollision;
-	vector<HeroUnit*> _heroUnitVec; // À¯´Ö ¹éÅÍ
-	vector<MissileCollision*> _missileCollisionVec; // ¹Ì»çÀÏ º¤ÅÍ
+	vector<HeroUnit*> _heroUnitVec; // ìœ ë‹› ë°±í„°
+	vector<MissileCollision*> _missileCollisionVec; // ë¯¸ì‚¬ì¼ ë²¡í„°
 
 	EventListenerTouchOneByOne* listener;
 
-	Layer* _layer; // È÷¾î·Î,À¯´Ö,¸ó½ºÅÍ ·¹ÀÌ¾î
+	Layer* _layer; // íˆì–´ë¡œ,ìœ ë‹›,ëª¬ìŠ¤í„° ë ˆì´ì–´
 
 	Scene* _scene;
-	Sprite* _leftButton; // ¿ŞÂÊMove¹öÆ°
-	Sprite* _rightButton; // ¿À¸¥ÂÊMove¹öÆ°
-	Sprite* _mainDashbord; // ´ë½¬º¸µå
-	Sprite* _mainDashbordCase; // ´ë½¬º¸µå ÄÉÀÌ½º
-	Sprite* _skillOneButton; // ½ºÅ³ 1 ¹öÆ°
-	Sprite* _skillTwoButton; // ½ºÅ³ 2 ¹öÆ°
-	Sprite* _skillThreeButton; // ½ºÅ³ 3 ¹öÆ°
-	Sprite* _mouseSummonsButton; // »ıÁã ¼ÒÈ¯ ¹öÆ°
-	Sprite* _mouseSummonsButtonDisable; // »ıÁã ¼ÒÈ¯ ¹öÆ°(Å¸ÀÌ¸Ó)
-	Sprite* _bearSummonsButton; // °õ ¼ÒÈ¯ ¹öÆ°
-	Sprite* _bearSummonsButtonDisable; // °õ ¼ÒÈ¯ ¹öÆ°(Å¸ÀÌ¸Ó)
-	Sprite* _kangarooSummonsButton; // Ä»°Å·ç ¼ÒÈ¯ ¹öÆ°
-	Sprite* _kangarooSummonsButtonDisable; // Ä»°Å·ç ¼ÒÈ¯ ¹öÆ°(Å¸ÀÌ¸Ó)
-	Sprite* _unitLock1; // Àá±ä À¯´Ö ¹öÆ°
-	Sprite* _unitLock2; // Àá±ä À¯´Ö ¹öÆ°
-	Sprite* _unitLock3; // Àá±ä À¯´Ö ¹öÆ°
-	Sprite* _unitLock4; // Àá±ä À¯´Ö ¹öÆ°
-	Sprite* _unitLock5; // Àá±ä À¯´Ö ¹öÆ°
-	Sprite* _unitLock6; // Àá±ä À¯´Ö ¹öÆ°
-	Sprite* _meatIcon; // °í±â¾ÆÀÌÄÜ
-	Sprite* _manaIcon; // ¸¶³ª¾ÆÀÌÄÜ
-	Sprite* _meatBackGround; // °í±â,¸¶³ª °ÔÀÌÁö ¹è°æ(°ËÁ¤)
-	Sprite* _hpInfoLayout; // Ã¼·ÂÁ¤º¸(»ó´ÜÁß¾Ó)
-	Sprite* _hpInfoBack; // Ã¼·ÂÁ¤º¸¹è°æ(°ËÁ¤)
-	Sprite* _expBar; // °æÇèÄ¡¹Ù
-	Sprite* _expBarBack; // °æÇèÄ¡¹Ù¹è°æ(°ËÁ¤)
-	Sprite* _goldIcon; // °ñµå ¾ÆÀÌÄÜ
-	Sprite* _pauseButton; // Á¤Áö¹öÆ°
-	Sprite* _miniMapPointer; // ¹Ì´Ï¸Ê Æ÷ÀÎÅÍ
+	Sprite* _leftButton; // ì™¼ìª½Moveë²„íŠ¼
+	Sprite* _rightButton; // ì˜¤ë¥¸ìª½Moveë²„íŠ¼
+	Sprite* _mainDashbord; // ëŒ€ì‰¬ë³´ë“œ
+	Sprite* _mainDashbordCase; // ëŒ€ì‰¬ë³´ë“œ ì¼€ì´ìŠ¤
+	Sprite* _skillOneButton; // ìŠ¤í‚¬ 1 ë²„íŠ¼
+	Sprite* _skillTwoButton; // ìŠ¤í‚¬ 2 ë²„íŠ¼
+	Sprite* _skillThreeButton; // ìŠ¤í‚¬ 3 ë²„íŠ¼
+	Sprite* _mouseSummonsButton; // ìƒì¥ ì†Œí™˜ ë²„íŠ¼
+	Sprite* _mouseSummonsButtonDisable; // ìƒì¥ ì†Œí™˜ ë²„íŠ¼(íƒ€ì´ë¨¸)
+	Sprite* _bearSummonsButton; // ê³° ì†Œí™˜ ë²„íŠ¼
+	Sprite* _bearSummonsButtonDisable; // ê³° ì†Œí™˜ ë²„íŠ¼(íƒ€ì´ë¨¸)
+	Sprite* _kangarooSummonsButton; // ìº¥ê±°ë£¨ ì†Œí™˜ ë²„íŠ¼
+	Sprite* _kangarooSummonsButtonDisable; // ìº¥ê±°ë£¨ ì†Œí™˜ ë²„íŠ¼(íƒ€ì´ë¨¸)
+	Sprite* _unitLock1; // ì ê¸´ ìœ ë‹› ë²„íŠ¼
+	Sprite* _unitLock2; // ì ê¸´ ìœ ë‹› ë²„íŠ¼
+	Sprite* _unitLock3; // ì ê¸´ ìœ ë‹› ë²„íŠ¼
+	Sprite* _unitLock4; // ì ê¸´ ìœ ë‹› ë²„íŠ¼
+	Sprite* _unitLock5; // ì ê¸´ ìœ ë‹› ë²„íŠ¼
+	Sprite* _unitLock6; // ì ê¸´ ìœ ë‹› ë²„íŠ¼
+	Sprite* _meatIcon; // ê³ ê¸°ì•„ì´ì½˜
+	Sprite* _manaIcon; // ë§ˆë‚˜ì•„ì´ì½˜
+	Sprite* _meatBackGround; // ê³ ê¸°,ë§ˆë‚˜ ê²Œì´ì§€ ë°°ê²½(ê²€ì •)
+	Sprite* _hpInfoLayout; // ì²´ë ¥ì •ë³´(ìƒë‹¨ì¤‘ì•™)
+	Sprite* _hpInfoBack; // ì²´ë ¥ì •ë³´ë°°ê²½(ê²€ì •)
+	Sprite* _expBar; // ê²½í—˜ì¹˜ë°”
+	Sprite* _expBarBack; // ê²½í—˜ì¹˜ë°”ë°°ê²½(ê²€ì •)
+	Sprite* _goldIcon; // ê³¨ë“œ ì•„ì´ì½˜
+	Sprite* _pauseButton; // ì •ì§€ë²„íŠ¼
+	Sprite* _miniMapPointer; // ë¯¸ë‹ˆë§µ í¬ì¸í„°
 
-	Sprite* NextButton; // Å¬¸®¾î½Ã º¸¿©Áö´Â ³Ø½ºÆ® ¹öÆ°
+	Sprite* NextButton; // í´ë¦¬ì–´ì‹œ ë³´ì—¬ì§€ëŠ” ë„¥ìŠ¤íŠ¸ ë²„íŠ¼
 
-	Sprite* _levelUpBlackDot; // ·¹º§¾÷ È¿°ú
-	Sprite* _levelUpText; // ·¹º§¾÷ ÅØ½ºÆ®
+	Sprite* _levelUpBlackDot; // ë ˆë²¨ì—… íš¨ê³¼
+	Sprite* _levelUpText; // ë ˆë²¨ì—… í…ìŠ¤íŠ¸
 	Sprite* _levelUpWingL;
 	Sprite* _levelUpWingR;
 
@@ -75,6 +75,7 @@ class HeroControl : Scene
 	Label* _MaxMana;
 	Label* _Level;
 	Label* _Gold;
+	Label* _Diamond; // ë‹¤ì´ì•„ í‘œì‹œ
 	Label* _SkillOneManaUse;
 	Label* _SkillTwoManaUse;
 	Label* _SkillThreeManaUse;
@@ -111,10 +112,10 @@ class HeroControl : Scene
 	bool _UnitActiveSoundBool2;
 	bool _UnitActiveSoundBool3;
 
-	// »ç¿îµå
-	int _audioId1; // È÷¾î·Î °È±â
-	int _audioUnitActive; // À¯´Ö ¼ÒÈ¯¹öÆ° È°¼ºÈ­
-	int _audioUnitSommons; // À¯´Ö ¼ÒÈ¯¹öÆ° ´©¸§
+	// ì‚¬ìš´ë“œ
+	int _audioId1; // íˆì–´ë¡œ ê±·ê¸°
+	int _audioUnitActive; // ìœ ë‹› ì†Œí™˜ë²„íŠ¼ í™œì„±í™”
+	int _audioUnitSommons; // ìœ ë‹› ì†Œí™˜ë²„íŠ¼ ëˆ„ë¦„
 
 public:
 	HeroControl(Scene* scene, Layer* layer, Dungeon* dungeon);

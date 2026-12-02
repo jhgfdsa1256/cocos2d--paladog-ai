@@ -1,0 +1,100 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'org.cocos2dx.cpp'
+    compileSdk PROP_COMPILE_SDK_VERSION.toInteger()
+    ndkVersion PROP_NDK_VERSION
+
+    defaultConfig {
+        applicationId 'com.example.cocosgame'   // TODO: change to your own id
+        minSdk PROP_MIN_SDK_VERSION.toInteger()
+        targetSdk PROP_TARGET_SDK_VERSION.toInteger()
+        versionCode 1
+        versionName '1.0'
+
+        externalNativeBuild {
+            cmake {
+                targets 'MyGame'
+                arguments '-DCMAKE_FIND_ROOT_PATH=',
+                          '-DANDROID_STL=c++_static',
+                          '-DANDROID_TOOLCHAIN=clang',
+                          '-DANDROID_ARM_NEON=TRUE',
+                          // 16 KB page size support (required on Google Play for Android 15+)
+                          '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
+                cppFlags '-frtti', '-fexceptions', '-fsigned-char'
+            }
+        }
+
+        ndk {
+            abiFilters = PROP_APP_ABI.split(':').collect { it.trim() }
+        }
+    }
+
+    sourceSets.main {
+        java.srcDirs = ['src']
+        res.srcDirs = ['res']
+        manifest.srcFile 'AndroidManifest.xml'
+        assets.srcDirs = [PROP_RES_DIR]
+    }
+
+    externalNativeBuild {
+        cmake {
+            path '../../CMakeLists.txt'
+            version '3.22.1+'
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (project.hasProperty('RELEASE_STORE_FILE')) {
+                storeFile file(RELEASE_STORE_FILE)
+                storePassword RELEASE_STORE_PASSWORD
+                keyAlias RELEASE_KEY_ALIAS
+                keyPassword RELEASE_KEY_PASSWORD
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            debuggable false
+            jniDebuggable false
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (project.hasProperty('RELEASE_STORE_FILE')) {
+                signingConfig signingConfigs.release
+            }
+        }
+        debug {
+            jniDebuggable true
+        }
+    }
+
+    androidResources {
+        // Keep cocos asset names (folders with spaces, files starting with '_' etc.)
+        ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~:!desktop.ini'
+        // Audio is streamed directly from the APK by the engine; don't compress it.
+        noCompress 'mp3', 'ogg', 'wav'
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation project(':libcocos2dx')
+}

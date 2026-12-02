@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "cocos_framework.h"
 
 class Monster;
@@ -29,9 +29,9 @@ enum HAMMERINFO
 
 enum HAMMERKIND
 {
-	°í¹«¸ÁÄ¡ = 1582,
-	È¸º¹¸ÁÄ¡,
-	½Ä·®¸ÁÄ¡,
+	ê³ ë¬´ë§ì¹˜ = 1582,
+	íšŒë³µë§ì¹˜,
+	ì‹ëŸ‰ë§ì¹˜,
 };
 
 enum StageKind
@@ -49,106 +49,107 @@ private:
 
 	SpriteFrameCache* cache;
 
-	vector<Sprite*> HeroInventoryVec; // È÷¾î·Î ÀÎº¥Åä¸®
+	vector<Sprite*> HeroInventoryVec; // íˆì–´ë¡œ ì¸ë²¤í† ë¦¬
 
-	Animation* _animation1; // È÷¾î·Î ´ë±â ¾×¼Ç
-	Animate* _animate1; // È÷¾î·Î ´ë±â ¾×¼Ç
-	RepeatForever* _heroWaitingAction; // È÷¾î·Î ´ë±â ¾×¼Ç
+	Animation* _animation1; // íˆì–´ë¡œ ëŒ€ê¸° ì•¡ì…˜
+	Animate* _animate1; // íˆì–´ë¡œ ëŒ€ê¸° ì•¡ì…˜
+	RepeatForever* _heroWaitingAction; // íˆì–´ë¡œ ëŒ€ê¸° ì•¡ì…˜
 
-	Animation* _animation2; // È÷¾î·Î °È±â ¾×¼Ç
-	Animate* _animate2;	// È÷¾î·Î °È±â ¾×¼Ç
-	RepeatForever* _heroWalkingAction; // È÷¾î·Î °È±â ¾×¼Ç
+	Animation* _animation2; // íˆì–´ë¡œ ê±·ê¸° ì•¡ì…˜
+	Animate* _animate2;	// íˆì–´ë¡œ ê±·ê¸° ì•¡ì…˜
+	RepeatForever* _heroWalkingAction; // íˆì–´ë¡œ ê±·ê¸° ì•¡ì…˜
 
-	Animation* _animation3; // È÷¾î·Î °ø°İ ¾×¼Ç
-	Animate* _animate3; // È÷¾î·Î °ø°İ ¾×¼Ç
+	Animation* _animation3; // íˆì–´ë¡œ ê³µê²© ì•¡ì…˜
+	Animate* _animate3; // íˆì–´ë¡œ ê³µê²© ì•¡ì…˜
 
-	Animation* _animation4; // °í¹«¸ÁÄ¡ ´ë±â ¾×¼Ç
-	Animate* _animate4; // °í¹«¸ÁÄ¡ ´ë±â ¾×¼Ç
-	RepeatForever* _hammerWaitingAction1; // °í¹«¸ÁÄ¡ ´ë±â ¾×¼Ç
+	Animation* _animation4; // ê³ ë¬´ë§ì¹˜ ëŒ€ê¸° ì•¡ì…˜
+	Animate* _animate4; // ê³ ë¬´ë§ì¹˜ ëŒ€ê¸° ì•¡ì…˜
+	RepeatForever* _hammerWaitingAction1; // ê³ ë¬´ë§ì¹˜ ëŒ€ê¸° ì•¡ì…˜
 
-	Animation* _animation5; // °í¹«¸ÁÄ¡ °È±â ¾×¼Ç
-	Animate* _animate5; // °í¹«¸ÁÄ¡ °È±â ¾×¼Ç
-	RepeatForever* _hammerWalkingAction1; // °í¹«¸ÁÄ¡ °È±â ¾×¼Ç
+	Animation* _animation5; // ê³ ë¬´ë§ì¹˜ ê±·ê¸° ì•¡ì…˜
+	Animate* _animate5; // ê³ ë¬´ë§ì¹˜ ê±·ê¸° ì•¡ì…˜
+	RepeatForever* _hammerWalkingAction1; // ê³ ë¬´ë§ì¹˜ ê±·ê¸° ì•¡ì…˜
 
-	Animation* _animation6; // °í¹«¸ÁÄ¡ °ø°İ ¾×¼Ç
-	Animate* _animate6; // °í¹«¸ÁÄ¡ °ø°İ ¾×¼Ç
+	Animation* _animation6; // ê³ ë¬´ë§ì¹˜ ê³µê²© ì•¡ì…˜
+	Animate* _animate6; // ê³ ë¬´ë§ì¹˜ ê³µê²© ì•¡ì…˜
 
-	Animation* _hammerSkillEffectAnimation_A1; // °í¹«¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ®A
-	Animate* _hammerSkillEffectAnimate_A1; // °í¹«¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ®A
+	Animation* _hammerSkillEffectAnimation_A1; // ê³ ë¬´ë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸A
+	Animate* _hammerSkillEffectAnimate_A1; // ê³ ë¬´ë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸A
 
-	Animation* _animation7; // È¸º¹¸ÁÄ¡ ´ë±â ¾×¼Ç
-	Animate* _animate7; // È¸º¹¸ÁÄ¡ ´ë±â ¾×¼Ç
-	RepeatForever* _hammerWaitingAction2; // È¸º¹¸ÁÄ¡ ´ë±â ¾×¼Ç
+	Animation* _animation7; // íšŒë³µë§ì¹˜ ëŒ€ê¸° ì•¡ì…˜
+	Animate* _animate7; // íšŒë³µë§ì¹˜ ëŒ€ê¸° ì•¡ì…˜
+	RepeatForever* _hammerWaitingAction2; // íšŒë³µë§ì¹˜ ëŒ€ê¸° ì•¡ì…˜
 
-	Animation* _animation8; // È¸º¹¸ÁÄ¡ °È±â ¾×¼Ç
-	Animate* _animate8; // È¸º¹¸ÁÄ¡ °È±â ¾×¼Ç
-	RepeatForever* _hammerWalkingAction2; // È¸º¹¸ÁÄ¡ °È±â ¾×¼Ç
+	Animation* _animation8; // íšŒë³µë§ì¹˜ ê±·ê¸° ì•¡ì…˜
+	Animate* _animate8; // íšŒë³µë§ì¹˜ ê±·ê¸° ì•¡ì…˜
+	RepeatForever* _hammerWalkingAction2; // íšŒë³µë§ì¹˜ ê±·ê¸° ì•¡ì…˜
 
-	Animation* _animation9; // È¸º¹¸ÁÄ¡ °ø°İ ¾×¼Ç
-	Animate* _animate9; // È¸º¹¸ÁÄ¡ °ø°İ ¾×¼Ç
+	Animation* _animation9; // íšŒë³µë§ì¹˜ ê³µê²© ì•¡ì…˜
+	Animate* _animate9; // íšŒë³µë§ì¹˜ ê³µê²© ì•¡ì…˜
 
-	Animation* _hammerSkillEffectAnimation_A2; // È¸º¹¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ®A
-	Animate* _hammerSkillEffectAnimate_A2; // È¸º¹¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ®A
+	Animation* _hammerSkillEffectAnimation_A2; // íšŒë³µë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸A
+	Animate* _hammerSkillEffectAnimate_A2; // íšŒë³µë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸A
 
-	Animation* _hammerSkillEffectAnimation_B2; // È¸º¹¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ®B
-	Animate* _hammerSkillEffectAnimate_B2; // È¸º¹¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ®B
+	Animation* _hammerSkillEffectAnimation_B2; // íšŒë³µë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸B
+	Animate* _hammerSkillEffectAnimate_B2; // íšŒë³µë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸B
 
-	Animation* _hammerSkillEffectAnimation_C2; // È¸º¹¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ®C
-	Animate* _hammerSkillEffectAnimate_C2; // È¸º¹¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ®C
+	Animation* _hammerSkillEffectAnimation_C2; // íšŒë³µë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸C
+	Animate* _hammerSkillEffectAnimate_C2; // íšŒë³µë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸C
 
-	Animation* _animation10; // ½Ä·®¸ÁÄ¡ ´ë±â ¾×¼Ç
-	Animate* _animate10; // ½Ä·®¸ÁÄ¡ ´ë±â ¾×¼Ç
-	RepeatForever* _hammerWaitingAction3; // ½Ä·®¸ÁÄ¡ ´ë±â ¾×¼Ç
+	Animation* _animation10; // ì‹ëŸ‰ë§ì¹˜ ëŒ€ê¸° ì•¡ì…˜
+	Animate* _animate10; // ì‹ëŸ‰ë§ì¹˜ ëŒ€ê¸° ì•¡ì…˜
+	RepeatForever* _hammerWaitingAction3; // ì‹ëŸ‰ë§ì¹˜ ëŒ€ê¸° ì•¡ì…˜
 
-	Animation* _animation11; // ½Ä·®¸ÁÄ¡ °È±â ¾×¼Ç
-	Animate* _animate11; // ½Ä·®¸ÁÄ¡ °È±â ¾×¼Ç
-	RepeatForever* _hammerWalkingAction3; // ½Ä·®¸ÁÄ¡ °È±â ¾×¼Ç
+	Animation* _animation11; // ì‹ëŸ‰ë§ì¹˜ ê±·ê¸° ì•¡ì…˜
+	Animate* _animate11; // ì‹ëŸ‰ë§ì¹˜ ê±·ê¸° ì•¡ì…˜
+	RepeatForever* _hammerWalkingAction3; // ì‹ëŸ‰ë§ì¹˜ ê±·ê¸° ì•¡ì…˜
 
-	Animation* _animation12; // ½Ä·®¸ÁÄ¡ °ø°İ ¾×¼Ç
-	Animate* _animate12; // ½Ä·®¸ÁÄ¡ °ø°İ ¾×¼Ç
+	Animation* _animation12; // ì‹ëŸ‰ë§ì¹˜ ê³µê²© ì•¡ì…˜
+	Animate* _animate12; // ì‹ëŸ‰ë§ì¹˜ ê³µê²© ì•¡ì…˜
 
-	Animation* _hammerSkillEffectAnimation_A3; // ½Ä·®¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ®A
-	Animate* _hammerSkillEffectAnimate_A3; // ½Ä·®¸ÁÄ¡ ½ºÅ³ ÀÌÆåÆ®A
+	Animation* _hammerSkillEffectAnimation_A3; // ì‹ëŸ‰ë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸A
+	Animate* _hammerSkillEffectAnimate_A3; // ì‹ëŸ‰ë§ì¹˜ ìŠ¤í‚¬ ì´í™íŠ¸A
 
-	Animation* _animation13; //¿À¶ó ¾×¼Ç
-	Animate* _animate13; // ¿À¶ó ¾×¼Ç
-	RepeatForever* _heroBuffOraRepeat; // ¿À¶ó ¾×¼Ç
+	Animation* _animation13; //ì˜¤ë¼ ì•¡ì…˜
+	Animate* _animate13; // ì˜¤ë¼ ì•¡ì…˜
+	RepeatForever* _heroBuffOraRepeat; // ì˜¤ë¼ ì•¡ì…˜
 
-	Sprite* _hero; // È÷¾î·Î ½ºÇÁ¶óÀÌÆ®
-	Sprite* _heroWeapon1; // °í¹«¸ÁÄ¡
-	Sprite* _skillEffectBox1; // ½ºÅ³A ÀÌÆåÆ®¸¦ º¸¿©ÁÙ ¹Ú½º
-	Sprite* _skillEffectBox2; // ½ºÅ³B ÀÌÆåÆ®¸¦ º¸¿©ÁÙ ¹Ú½º
-	Sprite* _skillEffectBox3; // ½ºÅ³C ÀÌÆåÆ®¸¦ º¸¿©ÁÙ ¹Ú½º
+	Sprite* _hero; // íˆì–´ë¡œ ìŠ¤í”„ë¼ì´íŠ¸
+	Sprite* _heroWeapon1; // ê³ ë¬´ë§ì¹˜
+	Sprite* _skillEffectBox1; // ìŠ¤í‚¬A ì´í™íŠ¸ë¥¼ ë³´ì—¬ì¤„ ë°•ìŠ¤
+	Sprite* _skillEffectBox2; // ìŠ¤í‚¬B ì´í™íŠ¸ë¥¼ ë³´ì—¬ì¤„ ë°•ìŠ¤
+	Sprite* _skillEffectBox3; // ìŠ¤í‚¬C ì´í™íŠ¸ë¥¼ ë³´ì—¬ì¤„ ë°•ìŠ¤
 	Sprite* _heroBuffOra;
 
-	ProgressTimer* _manaGauge; // ¸¶³ª °ÔÀÌÁö
-	ProgressTimer* _meatGauge; // °í±â °ÔÀÌÁö
-	ProgressTimer* _hpInfoGauge; // È÷¾î·Î Ã¼·Â¹Ù(Áß¾Ó»ó´Ü)
-	ProgressTimer* _MonsterBaseHpGauge; // ¸ó½ºÅÍ º£ÀÌ½º Ã¼·Â¹Ù(Áß¾Ó»ó´Ü)
-	ProgressTimer* _expGauge; // ¸ó½ºÅÍ º£ÀÌ½º Ã¼·Â¹Ù(Áß¾Ó»ó´Ü)
+	ProgressTimer* _manaGauge; // ë§ˆë‚˜ ê²Œì´ì§€
+	ProgressTimer* _meatGauge; // ê³ ê¸° ê²Œì´ì§€
+	ProgressTimer* _hpInfoGauge; // íˆì–´ë¡œ ì²´ë ¥ë°”(ì¤‘ì•™ìƒë‹¨)
+	ProgressTimer* _MonsterBaseHpGauge; // ëª¬ìŠ¤í„° ë² ì´ìŠ¤ ì²´ë ¥ë°”(ì¤‘ì•™ìƒë‹¨)
+	ProgressTimer* _expGauge; // ëª¬ìŠ¤í„° ë² ì´ìŠ¤ ì²´ë ¥ë°”(ì¤‘ì•™ìƒë‹¨)
 
-	Movement _movement; // ÇöÀç ÇÃ·¹ÀÌ¾î°¡ º¸°íÀÖ´Â ¹æÇâ
+	Movement _movement; // í˜„ì¬ í”Œë ˆì´ì–´ê°€ ë³´ê³ ìˆëŠ” ë°©í–¥
 	HAMMERKIND _HammerKind;
 	StageKind _stageKind;
 
-	// È÷¾î·Î Á¤º¸
-	float _speed; // ½ºÇÇµå
-	float _lv; // ·¹º§
-	float _hp; // Ã¼·Â
-	float _maxhp; // ÃÖ´ëÃ¼·Â
-	float _mana; // ÇöÀç ¸¶³ª·®
-	float _maxmana; // ÃÖ´ë¸¶³ª
-	float _manaRegenSpeed; // ¸¶³ª ¸®Á¨ ½ºÇÇµå
-	float _meat; // ÇöÀç °í±â·®
-	float _maxmeat; // ÃÖ´ë °í±â·®
-	float _meatRegenSpeed; // °í±â ¸®Á¨ ½ºÇÇµå
-	float _gold; // °ñµå
-	float _exp; // °æÇèÄ¡
-	float _maxExp; // ÃÖ´ë°æÇèÄ¡
+	// íˆì–´ë¡œ ì •ë³´
+	float _speed; // ìŠ¤í”¼ë“œ
+	float _lv; // ë ˆë²¨
+	float _hp; // ì²´ë ¥
+	float _maxhp; // ìµœëŒ€ì²´ë ¥
+	float _mana; // í˜„ì¬ ë§ˆë‚˜ëŸ‰
+	float _maxmana; // ìµœëŒ€ë§ˆë‚˜
+	float _manaRegenSpeed; // ë§ˆë‚˜ ë¦¬ì   ìŠ¤í”¼ë“œ
+	float _meat; // í˜„ì¬ ê³ ê¸°ëŸ‰
+	float _maxmeat; // ìµœëŒ€ ê³ ê¸°ëŸ‰
+	float _meatRegenSpeed; // ê³ ê¸° ë¦¬ì   ìŠ¤í”¼ë“œ
+	float _gold; // ê³¨ë“œ
+	float _diamond; // ë‹¤ì´ì•„ (ì†Œìˆ˜ì ê¹Œì§€ ëˆ„ì , í‘œì‹œëŠ” ì •ìˆ˜)
+	float _exp; // ê²½í—˜ì¹˜
+	float _maxExp; // ìµœëŒ€ê²½í—˜ì¹˜
 
-	float _skillOneManaUse; // ½ºÅ³ 1 ¸¶³ª ¼Òºñ·®
-	float _skillTwoManaUse; // ½ºÅ³ 2 ¸¶³ª ¼Òºñ·®
-	float _skillThreeManaUse; // ½ºÅ³ 3 ¸¶³ª ¼Òºñ·®
+	float _skillOneManaUse; // ìŠ¤í‚¬ 1 ë§ˆë‚˜ ì†Œë¹„ëŸ‰
+	float _skillTwoManaUse; // ìŠ¤í‚¬ 2 ë§ˆë‚˜ ì†Œë¹„ëŸ‰
+	float _skillThreeManaUse; // ìŠ¤í‚¬ 3 ë§ˆë‚˜ ì†Œë¹„ëŸ‰
 
 	bool IsHealing;
 
@@ -166,24 +167,24 @@ private:
 	bool _sceneChange;
 
 
-	// À¯´ÖÁ¤º¸
-	float _mouseHp; // Ã¼·Â
-	float _mouseMaxHP; // ÃÖ´ëÃ¼·Â
-	float _mouseAtk; // ÀÏ¹İ°ø°İ·Â
-	float _mouseAtk2; // °­°ø°İ·Â
-	float _mouseSpeed; // ½ºÇÇµå
+	// ìœ ë‹›ì •ë³´
+	float _mouseHp; // ì²´ë ¥
+	float _mouseMaxHP; // ìµœëŒ€ì²´ë ¥
+	float _mouseAtk; // ì¼ë°˜ê³µê²©ë ¥
+	float _mouseAtk2; // ê°•ê³µê²©ë ¥
+	float _mouseSpeed; // ìŠ¤í”¼ë“œ
 
-	float _bearHp; // Ã¼·Â
-	float _bearMaxHP; // ÃÖ´ëÃ¼·Â
-	float _bearAtk; // ÀÏ¹İ°ø°İ·Â
-	float _bearAtk2; // °­°ø°İ·Â
-	float _bearSpeed; // ½ºÇÇµå
+	float _bearHp; // ì²´ë ¥
+	float _bearMaxHP; // ìµœëŒ€ì²´ë ¥
+	float _bearAtk; // ì¼ë°˜ê³µê²©ë ¥
+	float _bearAtk2; // ê°•ê³µê²©ë ¥
+	float _bearSpeed; // ìŠ¤í”¼ë“œ
 
-	float _kangarooHp; // Ã¼·Â
-	float _kangarooMaxHP; // ÃÖ´ëÃ¼·Â
-	float _kangarooAtk; // ÀÏ¹İ°ø°İ·Â
-	float _kangarooAtk2; // °­°ø°İ·Â
-	float _kangarooSpeed; // ½ºÇÇµå
+	float _kangarooHp; // ì²´ë ¥
+	float _kangarooMaxHP; // ìµœëŒ€ì²´ë ¥
+	float _kangarooAtk; // ì¼ë°˜ê³µê²©ë ¥
+	float _kangarooAtk2; // ê°•ê³µê²©ë ¥
+	float _kangarooSpeed; // ìŠ¤í”¼ë“œ
 
 
 public:
@@ -191,7 +192,7 @@ public:
 	static void releaseInstance();
 	void createHeroInfo(Scene* scene, Layer* layer);
 
-	vector<Sprite*> getHeroInventoryVec() { return HeroInventoryVec; } // È÷¾î·Î ÀÎº¥Åä¸® °ÙÇÔ¼ö
+	vector<Sprite*> getHeroInventoryVec() { return HeroInventoryVec; } // íˆì–´ë¡œ ì¸ë²¤í† ë¦¬ ê²Ÿí•¨ìˆ˜
 
 	Movement getMoveWay() { return _movement; }
 	void setMoveWay(Movement movement) { _movement = movement; }
@@ -213,6 +214,15 @@ public:
 	void setMaxMana(float maxmana) { _maxmana = maxmana; }
 	float getGold() { return _gold; }
 	void setGold(float gold) { _gold = gold; }
+	// ê³¨ë“œ íšë“ ì‹œ ë°˜ë“œì‹œ ì´ í•¨ìˆ˜ë¥¼ ì‚¬ìš©: íšë“ ê³¨ë“œì˜ DIAMOND_RATE(5%)ë§Œí¼ ë‹¤ì´ì•„ë„ í•¨ê»˜ ì§€ê¸‰
+	static constexpr float DIAMOND_RATE = 0.05f;
+	void addGold(float amount) {
+		if (amount <= 0) return;
+		_gold += amount;
+		_diamond += amount * DIAMOND_RATE;
+	}
+	int getDiamond() { return (int)(_diamond + 0.0001f); }
+	void setDiamond(float diamond) { _diamond = diamond; }
 	float getExp() { return _exp; }
 	void setExp(float exp) { _exp = exp; }
 	float getMaxExp() { return _maxExp; }
@@ -277,7 +287,7 @@ public:
 
 	RepeatForever* getOraAct() { return _heroBuffOraRepeat; }
 
-	//À¯´Ö Á¤º¸ getset ÇÔ¼ö
+	//ìœ ë‹› ì •ë³´ getset í•¨ìˆ˜
 	float getMouseHp() { return _mouseHp; }
 	void setMouseHp(float hp) { _mouseHp = hp; }
 	float getMouseMaxHp() { return _mouseMaxHP; }

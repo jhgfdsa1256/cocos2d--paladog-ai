@@ -1,9 +1,9 @@
-#include "ShopScene.h"
+ï»¿#include "ShopScene.h"
 #include "Shop.h"
 #include "ui/CocosGUI.h"
 #include "cocos_framework.h"
 USING_NS_CC;
-using namespace ui;
+using namespace cocos2d::ui;
 Scene* ShopScene::createScene() {
 	return ShopScene::create();
 }
@@ -18,7 +18,7 @@ bool ShopScene::init() {
 
 	auto _pigmotion = Animation::create();
 	_pigmotion->setDelayPerUnit(0.1f);
-	//»óÁ¡µÅÁö
+	//ìƒì ë¼ì§€
 	_pigmotion->addSpriteFrameWithFile("UI/Shop/ShopPig/pig_1.png");
 	_pigmotion->addSpriteFrameWithFile("UI/Shop/ShopPig/pig_2.png");
 	_pigmotion->addSpriteFrameWithFile("UI/Shop/ShopPig/pig_3.png");
@@ -73,7 +73,7 @@ bool ShopScene::init() {
 
 
 
-	//½ºÇÁ¶óÀÌÆ® À§Ä¡ ¼³Á¤
+	//ìŠ¤í”„ë¼ì´íŠ¸ ìœ„ì¹˜ ì„¤ì •
 	gold_01->setPosition(Vec2(30, 50));
 	gold_01->setScale(0.5f);
 
@@ -116,7 +116,7 @@ bool ShopScene::init() {
 	ring_10->setPosition(Vec2(930, 50));
 	ring_10->setScale(0.5f);
 
-	//½ºÅ©·Ñºä ·¹ÀÌ¾î
+	//ìŠ¤í¬ë¡¤ë·° ë ˆì´ì–´
 
 	auto layer = LayerColor::create();
 	layer->setAnchorPoint({ 0,0 });

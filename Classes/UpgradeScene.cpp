@@ -5,7 +5,7 @@
 #include "IntroScene.h"
 
 USING_NS_CC;
-using namespace ui;
+using namespace cocos2d::ui;
 
 Scene* UpgradeScene::createScene() {
 	return UpgradeScene::create();

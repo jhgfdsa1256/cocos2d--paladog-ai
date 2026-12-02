@@ -1,11 +1,11 @@
-#include "cocos_framework.h"
+ï»¿#include "cocos_framework.h"
 #include "Dungeon.h"
 
 Dungeon::Dungeon(Scene* scene, Layer* layer, float hp)
 {
 	_layer = layer;
 	_hpm = _hp = hp;
-	_state = ¹İÀÌ»ó;
+	_state = ë°˜ì´ìƒ;
 
 	cache = SpriteFrameCache::getInstance();
 	cache->addSpriteFramesWithFile("Monster/effect/eff_e_base.plist");
@@ -27,16 +27,16 @@ Dungeon::Dungeon(Scene* scene, Layer* layer, float hp)
 
 void Dungeon::Hit(float atk)
 {
-	if (_state != ¹«³ÊÁü) {
+	if (_state != ë¬´ë„ˆì§) {
 		_hp -= atk;
 
-		if (_state == ¹İÀÌ»ó && _hp <= _hpm / 2) {
-			_state = ¹İÀÌÇÏ;
+		if (_state == ë°˜ì´ìƒ && _hp <= _hpm / 2) {
+			_state = ë°˜ì´í•˜;
 			_sprite1->setSpriteFrame("enemy_base_damaged_back.png");
 			_sprite2->setSpriteFrame("enemy_base_damaged_front.png");
 		}
-		if (_state == ¹İÀÌÇÏ && _hp <= 0) {
-			_state = ¹«³ÊÁü;
+		if (_state == ë°˜ì´í•˜ && _hp <= 0) {
+			_state = ë¬´ë„ˆì§;
 			_sprite1->setSpriteFrame("enemy_base_broken_back.png");
 			_sprite2->setSpriteFrame("enemy_base_broken_front.png");
 

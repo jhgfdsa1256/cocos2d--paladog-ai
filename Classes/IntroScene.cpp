@@ -1,4 +1,4 @@
-#include "IntroScene.h"
+ï»¿#include "IntroScene.h"
 #include "MindForest_Stage1.h"
 
 Scene* IntroScene::createScene() {
@@ -52,7 +52,7 @@ bool IntroScene::onTouchBegan(Touch * touch, Event * event) {
   bool touchStart = _introUI->GetStart()->
     getBoundingBox().containsPoint(touchPoint);  
 
-  // Play ¹öÆ° Å¬¸¯
+  // Play ë²„íŠ¼ í´ë¦­
   if (touchPlay && !_isPlay) {    
     _introUI->GetModeSelectBox()->setVisible(true);
     _introUI->GetTxtHeroSelect()->setVisible(true);
@@ -64,7 +64,7 @@ bool IntroScene::onTouchBegan(Touch * touch, Event * event) {
     _startSound = AudioEngine::play2d("Sound/start.mp3", false, 0.6f);
   }
 
-  // ÆÈ¶óµ¶ ¹öÆ° Å¬¸¯
+  // íŒ”ë¼ë… ë²„íŠ¼ í´ë¦­
   else if (_isPlay && touchPaladog && !_isPaladog) {
     _introUI->GetHeroDarkdogUp()->setVisible(false);
     _introUI->GetBtnCampaignUp()->setVisible(true);
@@ -86,7 +86,7 @@ bool IntroScene::onTouchBegan(Touch * touch, Event * event) {
     _okButtonSound = AudioEngine::play2d("Sound/ok_button.mp3", false, 0.6f);
   }
 
-  // Play ¹öÆ° Å¬¸¯ ÈÄ ¹è°æ Å¬¸¯
+  // Play ë²„íŠ¼ í´ë¦­ í›„ ë°°ê²½ í´ë¦­
   if (_isPlay && !touchPaladog && !_isPaladog && !touchCampaign &&
       !_isCampaign && !touchSurvival && !_isSurvival) {
     _introUI->GetModeSelectBox()->setVisible(false);
@@ -125,7 +125,7 @@ bool IntroScene::onTouchBegan(Touch * touch, Event * event) {
     _isPaladog = false;
   }
 
-  // Ä·ÆäÀÎ ¹öÆ° Å¬¸¯
+  // ìº íŽ˜ì¸ ë²„íŠ¼ í´ë¦­
   if (_isPaladog && touchCampaign && !_isCampaign) {
     _introUI->GetModeSelectBox()->setVisible(false);
     _introUI->GetTxtHeroSelect()->setVisible(false);
@@ -136,7 +136,7 @@ bool IntroScene::onTouchBegan(Touch * touch, Event * event) {
     _introUI->GetTitleBtnInfoUp()->setVisible(false);
     _introUI->GetBtnCampaignUp()->setVisible(false);
     _introUI->GetBtnSurvivalUp()->setVisible(false);
-    // ½½·Ô
+    // ìŠ¬ë¡¯
     _introUI->GetMsgBox()->setVisible(true);
     _introUI->GetMsgSelectSlot()->setVisible(true);
     _introUI->GetDataSlot()->setVisible(true);
@@ -190,7 +190,7 @@ bool IntroScene::onTouchBegan(Touch * touch, Event * event) {
     _okButtonSound = AudioEngine::play2d("Sound/ok_button.mp3", false, 0.6f);
   }
 
-  // X ¹öÆ° Å¬¸¯
+  // X ë²„íŠ¼ í´ë¦­
   if (_isCampaign && touchExit && !_isExit) {
     _introUI->GetMsgSelectSlot()->setVisible(false);
     _introUI->GetDataSlot()->setVisible(false);
@@ -226,7 +226,7 @@ bool IntroScene::onTouchBegan(Touch * touch, Event * event) {
     _secondLabel->setVisible(false);
     _startLabel->runAction(MoveBy::create(0.15f, Vec2(52, 0)));
     _startLabel->setVisible(false);
-    // ÃÊ±âÈ­¸é
+    // ì´ˆê¸°í™”ë©´
     _introUI->GetTitleLogo()->setVisible(true);
     _introUI->GetTitleBtnNewgameUp()->setVisible(true);
     _introUI->GetTitleBtnInfoUp()->setVisible(true);
@@ -240,7 +240,7 @@ bool IntroScene::onTouchBegan(Touch * touch, Event * event) {
     _okButtonSound = AudioEngine::play2d("Sound/ok_button.mp3", false, 0.6f);
   }
 
-  // ½½·Ô ¼±ÅÃ
+  // ìŠ¬ë¡¯ ì„ íƒ
   if (_isCampaign && touchDataSlot && !_isDataSlot) {
     _lvLabel->runAction(MoveBy::create(0.15f, Vec2(-52, 0)));
     _goldLabel->runAction(MoveBy::create(0.15f, Vec2(-52, 0)));
@@ -258,12 +258,12 @@ bool IntroScene::onTouchBegan(Touch * touch, Event * event) {
     _unitActiveSound = AudioEngine::play2d("Sound/unit_active.mp3", false, 0.6f);
   }
 
-  // Start Å¬¸¯
+  // Start í´ë¦­
   if (_isDataSlot && touchStart && !_isStart) {
     _isStart = true;
 
     AudioEngine::stop(_bgStageSound);
-    // ¾À ÀüÈ¯
+    // ì”¬ ì „í™˜
     auto pScene = MindForest_Stage1::createScene();
 	Director::getInstance()->replaceScene(pScene);
   }
@@ -275,13 +275,13 @@ void IntroScene::onTouchEnded(Touch * touch, Event * event) {
 }
 
 void IntroScene::changeBg15AgeToVolcano(float time) {
-  this->removeChild(_introBg->Get15Age()); // ÀÌÀü È­¸é Á¦°Å
+  this->removeChild(_introBg->Get15Age()); // ì´ì „ í™”ë©´ ì œê±°
 
-  // ¹è°æ
-  _introBg->SetTitleVolcano(this); // È­»ê
-  _introBg->SetTitleSky(this); // Á¦ÀÏ À§¿¡ ±¸¸§
+  // ë°°ê²½
+  _introBg->SetTitleVolcano(this); // í™”ì‚°
+  _introBg->SetTitleSky(this); // ì œì¼ ìœ„ì— êµ¬ë¦„
   _introBg->SetTitleSkyClone(this);
-  _introBg->SetTitleVolcanoCloud(this); // ¹Ø¿¡ ±¸¸§
+  _introBg->SetTitleVolcanoCloud(this); // ë°‘ì— êµ¬ë¦„
   _introBg->SetTitleVolcanoCloudClone(this);
   this->schedule(schedule_selector(IntroScene::titleSkyFlow));
   _introBg->SetTitleDarkCloud(this);
@@ -297,15 +297,15 @@ void IntroScene::changeBg15AgeToVolcano(float time) {
   _introBg->GetHero()->runAction(_introBg->GetHeroAction());
 
 
-  // ¹è°æ UI
-  _introUI = new (std::nothrow) IntroUI(this); // UI °´Ã¼ Ãß°¡
-  _introUI->SetTitleLogo(this); // ÆÈ¶óµ¶ ·Î°í
-  _introUI->SetTitleLogoCrown(this); // Å©¶ó¿î
-  _introUI->SetBtnCatUp(this); // °í¾çÀÌ
-  _introUI->SetTitleBtnNewgameUp(this); // PLAY ¹öÆ°
-  _introUI->SetTitleBtnInfoUp(this); // ¼³Á¤ ¹öÆ°
+  // ë°°ê²½ UI
+  _introUI = new (std::nothrow) IntroUI(this); // UI ê°ì²´ ì¶”ê°€
+  _introUI->SetTitleLogo(this); // íŒ”ë¼ë… ë¡œê³ 
+  _introUI->SetTitleLogoCrown(this); // í¬ë¼ìš´
+  _introUI->SetBtnCatUp(this); // ê³ ì–‘ì´
+  _introUI->SetTitleBtnNewgameUp(this); // PLAY ë²„íŠ¼
+  _introUI->SetTitleBtnInfoUp(this); // ì„¤ì • ë²„íŠ¼
 
-  // ¿µ¿õ ¼±ÅÃ
+  // ì˜ì›… ì„ íƒ
   _introUI->SetModeSelectBox(this);
   _introUI->GetModeSelectBox()->setVisible(false);
   _introUI->SetHeroPaladogUp(this);
@@ -319,7 +319,7 @@ void IntroScene::changeBg15AgeToVolcano(float time) {
   _introUI->SetTxtHeroSelect(this);
   _introUI->GetTxtHeroSelect()->setVisible(false);
 
-  // ½½·Ô ¼±ÅÃ
+  // ìŠ¬ë¡¯ ì„ íƒ
   _introUI->SetMsgBox(this);
   _introUI->GetMsgBox()->setVisible(false);
   _introUI->SetMsgSelectSlot(this);
@@ -343,7 +343,7 @@ void IntroScene::changeBg15AgeToVolcano(float time) {
   _isDataSlot = false;
   _isStart = false;
 
-  // »ç¿îµå
+  // ì‚¬ìš´ë“œ
   _bgStageSound = AudioEngine::play2d("Sound/bg_stage.mp3", true, 0.6f);    
 }
 
