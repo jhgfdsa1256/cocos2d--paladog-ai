@@ -348,3 +348,6 @@ MigrationBackup/
 
 # Ionide (cross platform F# VS Code tools) working folder
 .ionide/
+
+# Android x86 prebuilt libs (emulators) must not be caught by the VS "x86/" rule
+!cocos2d/external/**/prebuilt/android/x86/
